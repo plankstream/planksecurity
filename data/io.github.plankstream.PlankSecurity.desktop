@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=PlankSecurity
+GenericName=Doorbell Camera on the TV
+Comment=Show the doorbell camera in a corner of the TV when someone rings
+Exec=planksecurity
+Icon=io.github.plankstream.PlankSecurity
+Type=Application
+Terminal=false
+Categories=Qt;KDE;AudioVideo;Video;
+Keywords=Home Assistant;Frigate;doorbell;camera;picture in picture;

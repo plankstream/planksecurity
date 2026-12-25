@@ -1,0 +1,223 @@
+// SPDX-FileCopyrightText: 2026 PlankSecurity contributors
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+import QtQuick
+import QtQuick.Layouts
+import QtQuick.Templates as T
+
+import org.kde.kirigami as Kirigami
+import org.kde.bigscreen.ui as BigscreenUI
+
+import io.github.plankstream.planksecurity
+
+BigscreenUI.ScrollablePage {
+    id: root
+
+    readonly property T.ApplicationWindow window: T.ApplicationWindow.window
+
+    // From Home Assistant: [{ id, name, state }]
+    property var sensors: []
+    property var cameras: []
+    property string loadError: ""
+
+    // Doorbell-like entities first, then the rest
+    function sortDoorbellsFirst(list: var): var {
+        const likely = item => /doorbell|visitor|ring|bell|ding|press/i.test(item.id + " " + item.name);
+        return list.filter(likely).concat(list.filter(item => !likely(item)));
+    }
+
+    function load(): void {
+        if (!HomeAssistant.signedIn) {
+            sensors = [];
+            cameras = [];
+            return;
+        }
+        HomeAssistant.entities(["binary_sensor", "event"], (error, found) => {
+            root.loadError = error;
+            root.sensors = error.length > 0 ? [] : root.sortDoorbellsFirst(found);
+        });
+        HomeAssistant.entities(["camera"], (error, found) => {
+            root.loadError = error;
+            root.cameras = error.length > 0 ? [] : root.sortDoorbellsFirst(found);
+        });
+    }
+
+    function nameOf(list: var, id: string): string {
+        const found = list.find(item => item.id === id);
+        return found ? found.name : id;
+    }
+
+    Component.onCompleted: load()
+    Connections {
+        target: HomeAssistant
+        function onAccountChanged(): void {
+            root.load();
+        }
+    }
+
+    background: BigscreenUI.AmbientBackground {}
+
+    T.StackView.onActivated: accountDelegate.forceActiveFocus()
+
+    ColumnLayout {
+        spacing: Kirigami.Units.smallSpacing
+
+        BigscreenUI.KeyNavigationGroup.orientation: Qt.Vertical
+
+        BigscreenUI.Label {
+            Layout.fillWidth: true
+            text: i18n("Doorbell camera")
+            type: BigscreenUI.Label.Section
+        }
+        BigscreenUI.Label {
+            Layout.fillWidth: true
+            Layout.bottomMargin: Kirigami.Units.largeSpacing
+            text: i18n("When someone rings, the doorbell camera shows in a corner of the TV over whatever is playing, and goes away by itself. The remote keeps working the show behind it.")
+            color: Kirigami.Theme.disabledTextColor
+            wrapMode: Text.Wrap
+        }
+
+        BigscreenUI.ButtonDelegate {
+            id: accountDelegate
+            Layout.fillWidth: true
+            focus: true
+            icon.name: "go-home"
+            text: i18n("Home Assistant")
+            description: {
+                if (!HomeAssistant.signedIn) {
+                    return i18n("Not signed in. Select to sign in.");
+                }
+                if (HomeAssistant.problem.length > 0) {
+                    return HomeAssistant.problem;
+                }
+                return i18n("Signed in at %1", HomeAssistant.address);
+            }
+            onClicked: root.window.pageStack.push(root.window.signInPageComponent)
+        }
+        BigscreenUI.Label {
+            Layout.fillWidth: true
+            visible: root.loadError.length > 0
+            text: root.loadError
+            color: Kirigami.Theme.negativeTextColor
+            wrapMode: Text.Wrap
+        }
+
+        BigscreenUI.SwitchDelegate {
+            Layout.fillWidth: true
+            icon.name: "camera-web"
+            text: i18n("Show the doorbell camera")
+            description: Config.bigscreenSession || Config.alsoOnDesktop ? "" : i18n("Only in Plasma Bigscreen; this is the desktop session")
+            checked: Config.enabled
+            onToggled: Config.enabled = checked
+        }
+        BigscreenUI.ComboBoxDelegate {
+            Layout.fillWidth: true
+            enabled: HomeAssistant.signedIn && root.sensors.length > 0
+            icon.name: "notification-active"
+            text: i18n("Doorbell")
+            descriptionItem.text: Config.sensor.length > 0 ? root.nameOf(root.sensors, Config.sensor) : i18n("Choose what turns on when someone rings")
+            model: root.sensors.map(item => item.name)
+            currentIndex: root.sensors.findIndex(item => item.id === Config.sensor)
+            onActivated: index => Config.sensor = root.sensors[index].id
+        }
+        BigscreenUI.ComboBoxDelegate {
+            Layout.fillWidth: true
+            enabled: HomeAssistant.signedIn && root.cameras.length > 0
+            icon.name: "camera-video"
+            text: i18n("Camera")
+            descriptionItem.text: Config.camera.length > 0 ? root.nameOf(root.cameras, Config.camera) : i18n("Choose the camera to show")
+            model: root.cameras.map(item => item.name)
+            currentIndex: root.cameras.findIndex(item => item.id === Config.camera)
+            onActivated: index => Config.camera = root.cameras[index].id
+        }
+        BigscreenUI.ButtonDelegate {
+            Layout.fillWidth: true
+            icon.name: "network-connect"
+            text: i18n("Faster stream address")
+            description: Config.streamAddress.length > 0 ? Config.streamAddress : i18n("Optional, such as Frigate's rtsp://frigate:8554/front_door. Without it, the stream comes through Home Assistant, a few seconds slower.")
+            onClicked: streamDialog.open()
+        }
+
+        BigscreenUI.ComboBoxDelegate {
+            readonly property var corners: [i18n("Top left"), i18n("Top right"), i18n("Bottom left"), i18n("Bottom right")]
+            Layout.fillWidth: true
+            icon.name: "transform-move"
+            text: i18n("Corner")
+            model: corners
+            currentIndex: Config.corner
+            onActivated: index => Config.corner = index
+        }
+        BigscreenUI.ComboBoxDelegate {
+            readonly property var sizes: [25, 33, 45]
+            Layout.fillWidth: true
+            icon.name: "zoom-fit-best"
+            text: i18n("Size")
+            model: [i18n("Small"), i18n("Medium"), i18n("Large")]
+            currentIndex: Math.max(0, sizes.indexOf(Config.size))
+            onActivated: index => Config.size = sizes[index]
+        }
+        BigscreenUI.ComboBoxDelegate {
+            readonly property var choices: [20, 45, 60, 120]
+            Layout.fillWidth: true
+            icon.name: "chronometer"
+            text: i18n("Stays up for")
+            model: choices.map(s => s < 60 ? i18np("%1 second", "%1 seconds", s) : i18np("%1 minute", "%1 minutes", s / 60))
+            currentIndex: Math.max(0, choices.indexOf(Config.seconds))
+            onActivated: index => Config.seconds = choices[index]
+        }
+        BigscreenUI.SwitchDelegate {
+            Layout.fillWidth: true
+            icon.name: "audio-volume-high"
+            text: i18n("Camera sound")
+            description: i18n("Plays the doorbell camera's microphone over the TV's sound")
+            checked: Config.sound
+            onToggled: Config.sound = checked
+        }
+        BigscreenUI.SwitchDelegate {
+            Layout.fillWidth: true
+            icon.name: "computer"
+            text: i18n("Also on the desktop")
+            description: i18n("Shows it in the Plasma desktop session too, not only in Plasma Bigscreen")
+            checked: Config.alsoOnDesktop
+            onToggled: Config.alsoOnDesktop = checked
+        }
+        BigscreenUI.ButtonDelegate {
+            Layout.fillWidth: true
+            Layout.topMargin: Kirigami.Units.largeSpacing
+            enabled: Config.camera.length > 0 || Config.streamAddress.length > 0
+            icon.name: "media-playback-start"
+            text: i18n("Show it now")
+            description: Remote.backgroundRunning ? i18n("Shows the camera the way a ring does") : i18n("Starting the part that shows the camera…")
+            onClicked: Remote.backgroundRunning ? Remote.showNow() : Remote.startBackground()
+        }
+    }
+
+    BigscreenUI.Dialog {
+        id: streamDialog
+
+        title: i18n("Faster stream address")
+        openFocusItem: streamField
+        standardButtons: T.Dialog.Save | T.Dialog.Cancel
+
+        onAboutToShow: streamField.text = Config.streamAddress
+        onAccepted: Config.streamAddress = streamField.text
+
+        ColumnLayout {
+            spacing: Kirigami.Units.largeSpacing
+
+            BigscreenUI.Label {
+                Layout.fillWidth: true
+                Layout.preferredWidth: Kirigami.Units.gridUnit * 30
+                text: i18n("Frigate can send the camera straight to the TV, which starts faster than through Home Assistant. Its address is usually rtsp:// then Frigate's address, :8554/ and the camera's name in Frigate. Leave it empty to use Home Assistant.")
+                wrapMode: Text.Wrap
+            }
+            BigscreenUI.TextField {
+                id: streamField
+                Layout.fillWidth: true
+                placeholderText: "rtsp://192.168.1.7:8554/front_door"
+                inputMethodHints: Qt.ImhUrlCharactersOnly | Qt.ImhNoAutoUppercase
+                onAccepted: streamDialog.accept()
+            }
+        }
+    }
+}

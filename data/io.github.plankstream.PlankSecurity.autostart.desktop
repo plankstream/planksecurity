@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=PlankSecurity
+Comment=Shows the doorbell camera when someone rings
+Exec=planksecurity --background
+Icon=io.github.plankstream.PlankSecurity
+Type=Application
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-autostart-phase=2
