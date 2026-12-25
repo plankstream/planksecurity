@@ -57,6 +57,10 @@ BigscreenUI.ScrollablePage {
 
     background: BigscreenUI.AmbientBackground {}
 
+    // Choices are saved as they're made, so Back (Esc, or the remote's Back button) just closes it
+    BigscreenUI.BackHandler.enabled: visible
+    BigscreenUI.BackHandler.onActivated: Qt.quit()
+
     T.StackView.onActivated: {
         accountDelegate.forceActiveFocus();
         settle.restart();
@@ -206,6 +210,13 @@ BigscreenUI.ScrollablePage {
             text: i18n("Show it now")
             description: Remote.backgroundRunning ? i18n("Shows the camera the way a ring does") : i18n("Starting the part that shows the camera…")
             onClicked: Remote.backgroundRunning ? Remote.showNow() : Remote.startBackground()
+        }
+        BigscreenUI.ButtonDelegate {
+            Layout.fillWidth: true
+            icon.name: "dialog-ok-apply"
+            text: i18n("Done")
+            description: i18n("Your choices are saved as you make them. The camera still shows when someone rings.")
+            onClicked: Qt.quit()
         }
     }
 
