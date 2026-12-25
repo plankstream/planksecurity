@@ -57,7 +57,24 @@ BigscreenUI.ScrollablePage {
 
     background: BigscreenUI.AmbientBackground {}
 
-    T.StackView.onActivated: accountDelegate.forceActiveFocus()
+    T.StackView.onActivated: {
+        accountDelegate.forceActiveFocus();
+        settle.restart();
+    }
+
+    // Focusing the first row scrolls to it before the rows have their places, and the lists from
+    // Home Assistant arrive a moment later, so go back to the top once it all has settled
+    Timer {
+        id: settle
+        interval: 400
+        onTriggered: {
+            if (accountDelegate.activeFocus) {
+                root.scrollToTop();
+            }
+        }
+    }
+    onSensorsChanged: settle.restart()
+    onCamerasChanged: settle.restart()
 
     ColumnLayout {
         spacing: Kirigami.Units.smallSpacing
@@ -66,7 +83,7 @@ BigscreenUI.ScrollablePage {
 
         BigscreenUI.Label {
             Layout.fillWidth: true
-            text: i18n("Doorbell camera")
+            text: i18n("Plank Security")
             type: BigscreenUI.Label.Section
         }
         BigscreenUI.Label {
