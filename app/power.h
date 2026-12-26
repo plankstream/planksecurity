@@ -27,6 +27,9 @@ public:
     // false when the address isn't one
     Q_INVOKABLE bool wakeOnLan(const QString &mac);
 
+    // Turns the screens back on after they were turned off for being idle, as a key press would
+    Q_INVOKABLE void wakeScreen();
+
 Q_SIGNALS:
     // Going to sleep: call releaseSleep() when done, if sleep was held
     void goingToSleep();

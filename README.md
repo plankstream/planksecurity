@@ -30,6 +30,16 @@ PlankSecurity can also turn the TV on when Plasma Bigscreen starts and whenever 
   busctl --user call io.github.plankstream.PlankSecurity /Doorbell io.github.plankstream.PlankSecurity.Doorbell TurnOnTv
   ```
 
+### From a Home Assistant dashboard
+
+A computer that's switched on but whose screen went dark from being idle can be woken from Home Assistant, along with the TV:
+
+1. In Home Assistant, make a button: Settings → Devices & services → Helpers → Create helper → **Button**.
+2. In PlankSecurity's settings, choose it under **Wake from Home Assistant**.
+3. Put the button on a dashboard, or press it from a script. Each press turns the computer's screen on, and the TV on and to the computer's input when **This TV** is chosen.
+
+A script can do the TV's part itself (turn it on and send the HDMI key, as above) and then press the button, so the TV comes on even when the computer isn't running.
+
 ## Settings
 
 | Setting | |
@@ -44,6 +54,7 @@ PlankSecurity can also turn the TV on when Plasma Bigscreen starts and whenever 
 | Turn on the TV | When Plasma Bigscreen starts and when the computer wakes; off by default |
 | Switch to input | Leave it as it is, or HDMI 1 to 4 |
 | Standby when this computer sleeps | Puts the TV to standby as the computer goes to sleep; off by default |
+| Wake from Home Assistant | A Home Assistant button that turns this computer's screen on, and the TV too, when pressed |
 
 ## Installing on openSUSE
 

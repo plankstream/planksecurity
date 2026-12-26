@@ -45,6 +45,9 @@ class Config : public QObject
     // Found in Home Assistant for the chosen TV: its network address, for Wake-on-LAN, and its remote entity
     Q_PROPERTY(QString tvMac READ tvMac WRITE setTvMac NOTIFY changed)
     Q_PROPERTY(QString tvRemote READ tvRemote WRITE setTvRemote NOTIFY changed)
+    // A button in Home Assistant (input_button or button) that, when pressed, wakes this computer's screen
+    // and turns the TV on; empty for none
+    Q_PROPERTY(QString wakeButton READ wakeButton WRITE setWakeButton NOTIFY changed)
     // Whether this is Plasma Bigscreen
     Q_PROPERTY(bool bigscreenSession READ bigscreenSession CONSTANT)
 
@@ -81,6 +84,8 @@ public:
     void setTvMac(const QString &value);
     QString tvRemote() const;
     void setTvRemote(const QString &value);
+    QString wakeButton() const;
+    void setWakeButton(const QString &value);
     bool bigscreenSession() const;
 
 Q_SIGNALS:

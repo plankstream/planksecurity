@@ -3,6 +3,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: planksecurity\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-26 13:33-0800\n"
 "PO-Revision-Date: 2026-12-26 20:43+0000\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -134,28 +136,28 @@ msgstr "No lo hacen KDE, Home Assistant ni Frigate."
 msgid "Run in the background, showing the camera when the doorbell rings"
 msgstr "Funcionar en segundo plano y mostrar la cámara cuando suena el timbre"
 
-#: app/qml/Doorbell.qml:63 app/qml/Doorbell.qml:219
-#: app/qml/SettingsPage.qml:146
+#: app/qml/Doorbell.qml:63 app/qml/Doorbell.qml:223
+#: app/qml/SettingsPage.qml:153
 #, kde-format
 msgid "Doorbell"
 msgstr "Timbre"
 
-#: app/qml/Doorbell.qml:199
+#: app/qml/Doorbell.qml:203
 #, kde-format
 msgid "The camera can't be shown: %1"
 msgstr "No se puede mostrar la cámara: %1"
 
-#: app/qml/Doorbell.qml:199
+#: app/qml/Doorbell.qml:203
 #, kde-format
 msgid "Someone's at the door…"
 msgstr "Hay alguien en la puerta…"
 
-#: app/qml/SettingsPage.qml:98
+#: app/qml/SettingsPage.qml:105
 #, kde-format
 msgid "Plank Security"
 msgstr "Plank Security"
 
-#: app/qml/SettingsPage.qml:104
+#: app/qml/SettingsPage.qml:111
 #, kde-format
 msgid ""
 "When someone rings, the doorbell camera shows in a corner of the TV over "
@@ -166,52 +168,52 @@ msgstr ""
 "televisor sobre lo que se esté reproduciendo, y se va sola. El mando sigue "
 "controlando lo que hay detrás."
 
-#: app/qml/SettingsPage.qml:114
+#: app/qml/SettingsPage.qml:121
 #, kde-format
 msgid "Home Assistant"
 msgstr "Home Assistant"
 
-#: app/qml/SettingsPage.qml:117
+#: app/qml/SettingsPage.qml:124
 #, kde-format
 msgid "Not signed in. Select to sign in."
 msgstr "Sin sesión iniciada. Selecciona para iniciar sesión."
 
-#: app/qml/SettingsPage.qml:122
+#: app/qml/SettingsPage.qml:129
 #, kde-format
 msgid "Signed in at %1"
 msgstr "Sesión iniciada en %1"
 
-#: app/qml/SettingsPage.qml:137
+#: app/qml/SettingsPage.qml:144
 #, kde-format
 msgid "Show the doorbell camera"
 msgstr "Mostrar la cámara del timbre"
 
-#: app/qml/SettingsPage.qml:138
+#: app/qml/SettingsPage.qml:145
 #, kde-format
 msgid "Only in Plasma Bigscreen; this is the desktop session"
 msgstr "Solo en Plasma Bigscreen; esta es la sesión de escritorio"
 
-#: app/qml/SettingsPage.qml:147
+#: app/qml/SettingsPage.qml:154
 #, kde-format
 msgid "Choose what turns on when someone rings"
 msgstr "Elige lo que se activa cuando alguien llama"
 
-#: app/qml/SettingsPage.qml:156
+#: app/qml/SettingsPage.qml:163
 #, kde-format
 msgid "Camera"
 msgstr "Cámara"
 
-#: app/qml/SettingsPage.qml:157
+#: app/qml/SettingsPage.qml:164
 #, kde-format
 msgid "Choose the camera to show"
 msgstr "Elige la cámara que mostrar"
 
-#: app/qml/SettingsPage.qml:165 app/qml/SettingsPage.qml:328
+#: app/qml/SettingsPage.qml:172 app/qml/SettingsPage.qml:347
 #, kde-format
 msgid "Faster stream address"
 msgstr "Dirección de vídeo más rápida"
 
-#: app/qml/SettingsPage.qml:166
+#: app/qml/SettingsPage.qml:173
 #, kde-format
 msgid ""
 "Optional, such as Frigate's rtsp://frigate:8554/front_door. Without it, the "
@@ -220,87 +222,87 @@ msgstr ""
 "Opcional, por ejemplo rtsp://frigate:8554/front_door de Frigate. Sin ella, "
 "el vídeo llega a través de Home Assistant, unos segundos más lento."
 
-#: app/qml/SettingsPage.qml:171
+#: app/qml/SettingsPage.qml:178
 #, kde-format
 msgid "Top left"
 msgstr "Arriba a la izquierda"
 
-#: app/qml/SettingsPage.qml:171
+#: app/qml/SettingsPage.qml:178
 #, kde-format
 msgid "Top right"
 msgstr "Arriba a la derecha"
 
-#: app/qml/SettingsPage.qml:171
+#: app/qml/SettingsPage.qml:178
 #, kde-format
 msgid "Bottom left"
 msgstr "Abajo a la izquierda"
 
-#: app/qml/SettingsPage.qml:171
+#: app/qml/SettingsPage.qml:178
 #, kde-format
 msgid "Bottom right"
 msgstr "Abajo a la derecha"
 
-#: app/qml/SettingsPage.qml:174
+#: app/qml/SettingsPage.qml:181
 #, kde-format
 msgid "Corner"
 msgstr "Esquina"
 
-#: app/qml/SettingsPage.qml:183
+#: app/qml/SettingsPage.qml:190
 #, kde-format
 msgid "Size"
 msgstr "Tamaño"
 
-#: app/qml/SettingsPage.qml:184
+#: app/qml/SettingsPage.qml:191
 #, kde-format
 msgid "Small"
 msgstr "Pequeño"
 
-#: app/qml/SettingsPage.qml:184
+#: app/qml/SettingsPage.qml:191
 #, kde-format
 msgid "Medium"
 msgstr "Mediano"
 
-#: app/qml/SettingsPage.qml:184
+#: app/qml/SettingsPage.qml:191
 #, kde-format
 msgid "Large"
 msgstr "Grande"
 
-#: app/qml/SettingsPage.qml:192
+#: app/qml/SettingsPage.qml:199
 #, kde-format
 msgid "Stays up for"
 msgstr "Se queda durante"
 
-#: app/qml/SettingsPage.qml:193
+#: app/qml/SettingsPage.qml:200
 #, kde-format
 msgid "%1 second"
 msgid_plural "%1 seconds"
 msgstr[0] "%1 segundo"
 msgstr[1] "%1 segundos"
 
-#: app/qml/SettingsPage.qml:193
+#: app/qml/SettingsPage.qml:200
 #, kde-format
 msgid "%1 minute"
 msgid_plural "%1 minutes"
 msgstr[0] "%1 minuto"
 msgstr[1] "%1 minutos"
 
-#: app/qml/SettingsPage.qml:200
+#: app/qml/SettingsPage.qml:207
 #, kde-format
 msgid "Camera sound"
 msgstr "Sonido de la cámara"
 
-#: app/qml/SettingsPage.qml:201
+#: app/qml/SettingsPage.qml:208
 #, kde-format
 msgid "Plays the doorbell camera's microphone over the TV's sound"
 msgstr ""
 "Reproduce el micrófono de la cámara del timbre sobre el sonido del televisor"
 
-#: app/qml/SettingsPage.qml:208
+#: app/qml/SettingsPage.qml:215
 #, kde-format
 msgid "Also on the desktop"
 msgstr "También en el escritorio"
 
-#: app/qml/SettingsPage.qml:209
+#: app/qml/SettingsPage.qml:216
 #, kde-format
 msgid ""
 "Shows it in the Plasma desktop session too, not only in Plasma Bigscreen"
@@ -308,27 +310,27 @@ msgstr ""
 "La muestra también en la sesión de escritorio de Plasma, no solo en Plasma "
 "Bigscreen"
 
-#: app/qml/SettingsPage.qml:218
+#: app/qml/SettingsPage.qml:225
 #, kde-format
 msgid "Show it now"
 msgstr "Mostrar ahora"
 
-#: app/qml/SettingsPage.qml:219
+#: app/qml/SettingsPage.qml:226
 #, kde-format
 msgid "Shows the camera the way a ring does"
 msgstr "Muestra la cámara igual que cuando llaman"
 
-#: app/qml/SettingsPage.qml:219
+#: app/qml/SettingsPage.qml:226
 #, kde-format
 msgid "Starting the part that shows the camera…"
 msgstr "Iniciando la parte que muestra la cámara…"
 
-#: app/qml/SettingsPage.qml:225
+#: app/qml/SettingsPage.qml:232
 #, kde-format
 msgid "TV"
 msgstr "Televisor"
 
-#: app/qml/SettingsPage.qml:231
+#: app/qml/SettingsPage.qml:238
 #, kde-format
 msgid ""
 "Home Assistant can turn the TV on and switch it to this computer, for TVs it "
@@ -339,100 +341,128 @@ msgstr ""
 "los televisores que puede despertar por la red. En el televisor, permite que "
 "se encienda por la red: en los Samsung se llama Power On with Mobile."
 
-#: app/qml/SettingsPage.qml:239
+#: app/qml/SettingsPage.qml:246
 #, kde-format
 msgid "This TV"
 msgstr "Este televisor"
 
-#: app/qml/SettingsPage.qml:240
+#: app/qml/SettingsPage.qml:247
 #, kde-format
 msgid "Choose the TV this computer is plugged into"
 msgstr "Elige el televisor al que está conectado este ordenador"
 
-#: app/qml/SettingsPage.qml:249
+#: app/qml/SettingsPage.qml:256
 #, kde-format
 msgid "Turn on the TV"
 msgstr "Encender el televisor"
 
-#: app/qml/SettingsPage.qml:250
+#: app/qml/SettingsPage.qml:257
 #, kde-format
 msgid "When Plasma Bigscreen starts and when this computer wakes"
 msgstr "Cuando arranca Plasma Bigscreen y cuando este ordenador se despierta"
 
-#: app/qml/SettingsPage.qml:258
+#: app/qml/SettingsPage.qml:265
 #, kde-format
 msgid "Switch to input"
 msgstr "Cambiar a la entrada"
 
-#: app/qml/SettingsPage.qml:260
+#: app/qml/SettingsPage.qml:267
 #, kde-format
 msgid "Home Assistant has no remote for this TV, so the input can't be changed"
 msgstr ""
 "Home Assistant no tiene mando para este televisor, así que no se puede "
 "cambiar la entrada"
 
-#: app/qml/SettingsPage.qml:262
+#: app/qml/SettingsPage.qml:269
 #, kde-format
 msgid "Leave it as it is"
 msgstr "Dejarla como está"
 
-#: app/qml/SettingsPage.qml:262
+#: app/qml/SettingsPage.qml:269
 #, kde-format
 msgid "HDMI 1"
 msgstr "HDMI 1"
 
-#: app/qml/SettingsPage.qml:262
+#: app/qml/SettingsPage.qml:269
 #, kde-format
 msgid "HDMI 2"
 msgstr "HDMI 2"
 
-#: app/qml/SettingsPage.qml:262
+#: app/qml/SettingsPage.qml:269
 #, kde-format
 msgid "HDMI 3"
 msgstr "HDMI 3"
 
-#: app/qml/SettingsPage.qml:262
+#: app/qml/SettingsPage.qml:269
 #, kde-format
 msgid "HDMI 4"
 msgstr "HDMI 4"
 
-#: app/qml/SettingsPage.qml:270
+#: app/qml/SettingsPage.qml:277
 #, kde-format
 msgid "Standby when this computer sleeps"
 msgstr "En espera cuando este ordenador se suspende"
 
-#: app/qml/SettingsPage.qml:271
+#: app/qml/SettingsPage.qml:278
 #, kde-format
 msgid "Puts the TV to standby as this computer goes to sleep"
 msgstr "Pone el televisor en espera cuando este ordenador se suspende"
 
-#: app/qml/SettingsPage.qml:279
+#: app/qml/SettingsPage.qml:286
 #, kde-format
 msgid "Turn on the TV now"
 msgstr "Encender el televisor ahora"
 
-#: app/qml/SettingsPage.qml:280
+#: app/qml/SettingsPage.qml:287
 #, kde-format
 msgid "Turns it on and switches the input, the way waking this computer does"
 msgstr "Lo enciende y cambia la entrada, igual que al despertar este ordenador"
 
-#: app/qml/SettingsPage.qml:280
+#: app/qml/SettingsPage.qml:287
 #, kde-format
 msgid "Starting the part that turns it on…"
 msgstr "Iniciando la parte que lo enciende…"
 
-#: app/qml/SettingsPage.qml:287 app/qml/SettingsPage.qml:297
+#: app/qml/SettingsPage.qml:294
+#, kde-format
+msgid "Wake from Home Assistant"
+msgstr "Despertar desde Home Assistant"
+
+#: app/qml/SettingsPage.qml:296
+#, kde-format
+msgid ""
+"Pressing %1 in Home Assistant turns this computer's screen on, and the TV "
+"too when chosen above"
+msgstr ""
+"Pulsar %1 en Home Assistant enciende la pantalla de este ordenador, y "
+"también el televisor si se eligió arriba"
+
+#: app/qml/SettingsPage.qml:297
+#, kde-format
+msgid ""
+"Choose a button in Home Assistant, such as a Button helper, that turns this "
+"computer's screen on"
+msgstr ""
+"Elige un botón de Home Assistant, como un ayudante Botón, que encienda la "
+"pantalla de este ordenador"
+
+#: app/qml/SettingsPage.qml:298
+#, kde-format
+msgid "None"
+msgstr "Ninguno"
+
+#: app/qml/SettingsPage.qml:306 app/qml/SettingsPage.qml:316
 #, kde-format
 msgid "Language"
 msgstr "Idioma"
 
-#: app/qml/SettingsPage.qml:294
+#: app/qml/SettingsPage.qml:313
 #, kde-format
 msgctxt "@item:inlistbox language"
 msgid "System language"
 msgstr "Idioma del sistema"
 
-#: app/qml/SettingsPage.qml:303
+#: app/qml/SettingsPage.qml:322
 #, kde-format
 msgid ""
 "To add a language, put its translation (such as de.po) in %1 and restart "
@@ -442,17 +472,17 @@ msgstr ""
 "reinicia PlankSecurity. La ventana de la cámara cambia a partir del próximo "
 "inicio de sesión."
 
-#: app/qml/SettingsPage.qml:312
+#: app/qml/SettingsPage.qml:331
 #, kde-format
 msgid "Restart to change the language"
 msgstr "Reiniciar para cambiar el idioma"
 
-#: app/qml/SettingsPage.qml:319
+#: app/qml/SettingsPage.qml:338
 #, kde-format
 msgid "Done"
 msgstr "Hecho"
 
-#: app/qml/SettingsPage.qml:320
+#: app/qml/SettingsPage.qml:339
 #, kde-format
 msgid ""
 "Your choices are saved as you make them. The camera still shows when someone "
@@ -461,7 +491,7 @@ msgstr ""
 "Tus opciones se guardan al elegirlas. La cámara sigue apareciendo cuando "
 "alguien llama."
 
-#: app/qml/SettingsPage.qml:341
+#: app/qml/SettingsPage.qml:360
 #, kde-format
 msgid ""
 "Frigate can send the camera straight to the TV, which starts faster than "

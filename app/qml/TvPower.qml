@@ -19,6 +19,8 @@ QtObject {
     readonly property bool chosen: allowed && Config.tvEntity.length > 0
     readonly property bool turnsOn: chosen && Config.tvTurnOn
     readonly property bool standsBy: chosen && Config.tvStandby
+    // A button in Home Assistant that wakes this computer's screen and turns the TV on
+    readonly property bool wakeChosen: allowed && Config.wakeButton.length > 0
 
     // While waking: tries so far
     property int attempts: 0
@@ -127,6 +129,12 @@ QtObject {
         function onEntityChanged(entityId: string, state: string, previous: string): void {
             if (entityId === Config.tvEntity && state === "on") {
                 tv.tick();
+            }
+            // A button's state is when it was last pressed; "" is the first report, when watching starts
+            if (tv.wakeChosen && entityId === Config.wakeButton && previous !== "" && state !== previous
+                    && state !== "unavailable" && state !== "unknown") {
+                Power.wakeScreen();
+                tv.turnOn();
             }
         }
     }

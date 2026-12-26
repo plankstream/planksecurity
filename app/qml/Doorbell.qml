@@ -89,6 +89,9 @@ Window {
         if (tvPower.chosen) {
             watched.push(Config.tvEntity);
         }
+        if (tvPower.wakeChosen) {
+            watched.push(Config.wakeButton);
+        }
         HomeAssistant.watch(watched);
     }
     onActiveChanged: updateWatch()
@@ -97,6 +100,7 @@ Window {
         id: tvPower
         allowed: root.sessionAllowed
         onChosenChanged: root.updateWatch()
+        onWakeChosenChanged: root.updateWatch()
     }
     Connections {
         target: Config

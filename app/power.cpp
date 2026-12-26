@@ -7,6 +7,7 @@
 #include <QDBusMessage>
 #include <QDBusReply>
 #include <QNetworkInterface>
+#include <QProcess>
 #include <QRegularExpression>
 #include <QUdpSocket>
 
@@ -101,4 +102,16 @@ bool Power::wakeOnLan(const QString &mac)
         socket.writeDatagram(packet, target, 9);
     }
     return true;
+}
+
+void Power::wakeScreen()
+{
+    // Counts as the person doing something, so the screens stay on for the idle time again
+    QDBusMessage activity = QDBusMessage::createMethodCall(u"org.freedesktop.ScreenSaver"_s, u"/ScreenSaver"_s,
+                                                           u"org.freedesktop.ScreenSaver"_s, u"SimulateUserActivity"_s);
+    QDBusConnection::sessionBus().asyncCall(activity);
+    // And turns the screens on, which activity alone may not do in Plasma
+    if (!QProcess::startDetached(u"kscreen-doctor"_s, {u"--dpms"_s, u"on"_s})) {
+        qWarning() << "Couldn't run kscreen-doctor to turn the screen on";
+    }
 }

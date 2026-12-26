@@ -19,6 +19,7 @@ BigscreenUI.ScrollablePage {
     property var sensors: []
     property var cameras: []
     property var players: []
+    property var buttons: []
     property string loadError: ""
 
     // Doorbell-like entities first, then the rest
@@ -32,6 +33,7 @@ BigscreenUI.ScrollablePage {
             sensors = [];
             cameras = [];
             players = [];
+            buttons = [];
             return;
         }
         HomeAssistant.entities(["binary_sensor", "event"], (error, found) => {
@@ -41,6 +43,11 @@ BigscreenUI.ScrollablePage {
         HomeAssistant.entities(["camera"], (error, found) => {
             root.loadError = error;
             root.cameras = error.length > 0 ? [] : root.sortDoorbellsFirst(found);
+        });
+        HomeAssistant.entities(["input_button", "button"], (error, found) => {
+            // Helpers made for this first, then devices' buttons
+            root.buttons = error.length > 0 ? [] : found.filter(item => item.id.startsWith("input_button."))
+                .concat(found.filter(item => !item.id.startsWith("input_button.")));
         });
         HomeAssistant.entities(["media_player"], (error, found) => {
             root.loadError = error;
@@ -279,6 +286,18 @@ BigscreenUI.ScrollablePage {
             text: i18n("Turn on the TV now")
             description: Remote.backgroundRunning ? i18n("Turns it on and switches the input, the way waking this computer does") : i18n("Starting the part that turns it on…")
             onClicked: Remote.backgroundRunning ? Remote.turnOnTvNow() : Remote.startBackground()
+        }
+        BigscreenUI.ComboBoxDelegate {
+            Layout.fillWidth: true
+            enabled: HomeAssistant.signedIn
+            icon.name: "input-touchpad"
+            text: i18n("Wake from Home Assistant")
+            descriptionItem.text: Config.wakeButton.length > 0
+                ? i18n("Pressing %1 in Home Assistant turns this computer's screen on, and the TV too when chosen above", root.nameOf(root.buttons, Config.wakeButton))
+                : i18n("Choose a button in Home Assistant, such as a Button helper, that turns this computer's screen on")
+            model: [i18n("None")].concat(root.buttons.map(item => item.name))
+            currentIndex: Config.wakeButton.length > 0 ? root.buttons.findIndex(item => item.id === Config.wakeButton) + 1 : 0
+            onActivated: index => Config.wakeButton = index > 0 ? root.buttons[index - 1].id : ""
         }
 
         BigscreenUI.Label {

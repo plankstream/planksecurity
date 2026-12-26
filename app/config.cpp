@@ -224,6 +224,16 @@ void Config::setTvRemote(const QString &value)
     setValue(u"TV/Remote"_s, value);
 }
 
+QString Config::wakeButton() const
+{
+    return value(u"TV/WakeButton"_s, QString()).toString();
+}
+
+void Config::setWakeButton(const QString &value)
+{
+    setValue(u"TV/WakeButton"_s, value);
+}
+
 bool Config::bigscreenSession() const
 {
     return qEnvironmentVariable("PLASMA_PLATFORM").contains(u"mediacenter"_s);
