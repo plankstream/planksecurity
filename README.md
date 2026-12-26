@@ -40,6 +40,16 @@ A computer that's switched on but whose screen went dark from being idle can be 
 
 A script can do the TV's part itself (turn it on and send the HDMI key, as above) and then press the button, so the TV comes on even when the computer isn't running.
 
+### Remote from Home Assistant
+
+Buttons on a Home Assistant dashboard can move around Plasma Bigscreen like the remote: up, down, left, right, OK, back, home and play or pause. Handy when the TV's own remote can't reach the computer, as with most computers on HDMI.
+
+1. In PlankSecurity's settings, turn on **Remote from Home Assistant**.
+2. Press **Make the buttons in Home Assistant**. It adds eight Button helpers, `input_button.tv_remote_up`, `_down`, `_left`, `_right`, `_ok`, `_back`, `_home` and `_play_pause`. This needs an administrator's account in Home Assistant; with another account, make them yourself under Settings → Devices & services → Helpers → Create helper → **Button**, named "TV remote Up", "TV remote Down" and so on.
+3. Put the buttons on a dashboard, laid out like a remote.
+
+Each press presses that key on the computer, through KWin, in a fraction of a second. It works in Plasma's Wayland session. For more than one TV computer, give each its own buttons: set `ButtonPrefix` under `[Remote]` in `~/.config/planksecurityrc`, such as `bedroom_tv`, and name the buttons "bedroom tv Up" and so on.
+
 ## Settings
 
 | Setting | |
@@ -55,6 +65,7 @@ A script can do the TV's part itself (turn it on and send the HDMI key, as above
 | Switch to input | Leave it as it is, or HDMI 1 to 4 |
 | Standby when this computer sleeps | Puts the TV to standby as the computer goes to sleep; off by default |
 | Wake from Home Assistant | A Home Assistant button that turns this computer's screen on, and the TV too, when pressed |
+| Remote from Home Assistant | Home Assistant buttons that press this computer's keys, like a remote; off by default |
 
 ## Installing on openSUSE
 
@@ -68,7 +79,7 @@ On Slowroll, use `openSUSE_Slowroll` in the address instead. Open **PlankSecurit
 
 ## Building
 
-Needs Qt 6 (with Multimedia and WebSockets), KDE Frameworks 6 (CoreAddons, I18n, Kirigami), [LayerShellQt](https://invent.kde.org/plasma/layer-shell-qt) and [bigscreen-ui](https://invent.kde.org/libraries/bigscreen-ui).
+Needs Qt 6 (with Multimedia and WebSockets), KDE Frameworks 6 (CoreAddons, I18n, Kirigami), [LayerShellQt](https://invent.kde.org/plasma/layer-shell-qt), [bigscreen-ui](https://invent.kde.org/libraries/bigscreen-ui) and the Wayland client library with `wayland-scanner`. KWin's fake input protocol, `app/protocols/fake-input.xml`, comes from [plasma-wayland-protocols](https://invent.kde.org/libraries/plasma-wayland-protocols) (LGPL-2.1-or-later).
 
 ```
 cmake -B build -DCMAKE_INSTALL_PREFIX=/usr
@@ -99,4 +110,4 @@ The window that shows the camera picks up a new language at the next sign-in, as
 
 ## Licence
 
-GPL-2.0-or-later. The metadata and icon are CC0-1.0.
+GPL-2.0-or-later. The metadata and icon are CC0-1.0. `app/protocols/fake-input.xml` is LGPL-2.1-or-later.

@@ -92,6 +92,7 @@ Window {
         if (tvPower.wakeChosen) {
             watched.push(Config.wakeButton);
         }
+        watched.push(...homeAssistantRemote.entityIds);
         HomeAssistant.watch(watched);
     }
     onActiveChanged: updateWatch()
@@ -101,6 +102,12 @@ Window {
         allowed: root.sessionAllowed
         onChosenChanged: root.updateWatch()
         onWakeChosenChanged: root.updateWatch()
+    }
+
+    HomeAssistantRemote {
+        id: homeAssistantRemote
+        allowed: root.sessionAllowed
+        onEntityIdsChanged: root.updateWatch()
     }
     Connections {
         target: Config

@@ -73,6 +73,9 @@ public:
 
     // Keeps the live connection open for these entities, reporting their changes; none closes it
     Q_INVOKABLE void watch(const QStringList &entityIds);
+    // Makes a Button helper in Home Assistant (needs an administrator's account and the live connection);
+    // the callback gets an error, or "" and the new helper's entity id
+    Q_INVOKABLE void createButton(const QString &name, const QString &icon, const QJSValue &callback);
 
 Q_SIGNALS:
     void accountChanged();

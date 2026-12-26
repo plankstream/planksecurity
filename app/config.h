@@ -48,6 +48,9 @@ class Config : public QObject
     // A button in Home Assistant (input_button or button) that, when pressed, wakes this computer's screen
     // and turns the TV on; empty for none
     Q_PROPERTY(QString wakeButton READ wakeButton WRITE setWakeButton NOTIFY changed)
+    // Buttons in Home Assistant, input_button.<prefix>_up and so on, press this computer's keys like a remote
+    Q_PROPERTY(bool homeAssistantRemote READ homeAssistantRemote WRITE setHomeAssistantRemote NOTIFY changed)
+    Q_PROPERTY(QString remotePrefix READ remotePrefix WRITE setRemotePrefix NOTIFY changed)
     // Whether this is Plasma Bigscreen
     Q_PROPERTY(bool bigscreenSession READ bigscreenSession CONSTANT)
 
@@ -86,6 +89,10 @@ public:
     void setTvRemote(const QString &value);
     QString wakeButton() const;
     void setWakeButton(const QString &value);
+    bool homeAssistantRemote() const;
+    void setHomeAssistantRemote(bool value);
+    QString remotePrefix() const;
+    void setRemotePrefix(const QString &value);
     bool bigscreenSession() const;
 
 Q_SIGNALS:

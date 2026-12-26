@@ -4,6 +4,7 @@
 #include "config.h"
 
 #include <QFileInfo>
+#include <QRegularExpression>
 #include <QStandardPaths>
 
 using namespace Qt::StringLiterals;
@@ -232,6 +233,29 @@ QString Config::wakeButton() const
 void Config::setWakeButton(const QString &value)
 {
     setValue(u"TV/WakeButton"_s, value);
+}
+
+bool Config::homeAssistantRemote() const
+{
+    return value(u"Remote/FromHomeAssistant"_s, false).toBool();
+}
+
+void Config::setHomeAssistantRemote(bool value)
+{
+    setValue(u"Remote/FromHomeAssistant"_s, value);
+}
+
+QString Config::remotePrefix() const
+{
+    // Small letters, digits and _, as in an entity id; the default matches the buttons' default names
+    static const QRegularExpression safe(u"^[a-z0-9_]+$"_s);
+    const QString prefix = value(u"Remote/ButtonPrefix"_s, QString()).toString();
+    return safe.match(prefix).hasMatch() ? prefix : u"tv_remote"_s;
+}
+
+void Config::setRemotePrefix(const QString &value)
+{
+    setValue(u"Remote/ButtonPrefix"_s, value);
 }
 
 bool Config::bigscreenSession() const

@@ -12,7 +12,11 @@ qt_add_executable(planksecurity
     power.h
     remote.cpp
     remote.h
+    keys.cpp
+    keys.h
 )
+
+ecm_add_wayland_client_protocol(planksecurity PROTOCOL protocols/fake-input.xml BASENAME fake-input)
 
 ecm_add_qml_module(planksecurity
     URI io.github.plankstream.planksecurity
@@ -31,6 +35,7 @@ ecm_target_qml_sources(planksecurity SOURCES
     qml/SettingsPage.qml
     qml/SignInPage.qml
     qml/TvPower.qml
+    qml/HomeAssistantRemote.qml
 )
 
 qt_add_resources(planksecurity "icon"
@@ -57,6 +62,7 @@ target_link_libraries(planksecurity PRIVATE
     KF6::I18n
     KF6::I18nQml
     LayerShellQt::Interface
+    Wayland::Client
 )
 
 install(TARGETS planksecurity ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})

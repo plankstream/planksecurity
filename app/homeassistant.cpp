@@ -558,6 +558,18 @@ void HomeAssistant::watch(const QStringList &entityIds)
     openSocket();
 }
 
+void HomeAssistant::createButton(const QString &name, const QString &icon, const QJSValue &callback)
+{
+    if (!m_connected) {
+        call(callback, {m_problem.isEmpty() ? i18n("Not connected to Home Assistant.") : m_problem, QString()});
+        return;
+    }
+    sendMessage({{u"type"_s, u"input_button/create"_s}, {u"name"_s, name}, {u"icon"_s, icon}}, [callback](const QString &error, const QJsonObject &result) {
+        const QString id = result.value("id"_L1).toString();
+        call(callback, {error, id.isEmpty() ? QString() : u"input_button."_s + id});
+    });
+}
+
 void HomeAssistant::openSocket()
 {
     if (m_watched.isEmpty() || !signedIn() || m_socket.state() != QAbstractSocket::UnconnectedState) {

@@ -20,6 +20,64 @@ BigscreenUI.ScrollablePage {
     property var cameras: []
     property var players: []
     property var buttons: []
+
+    // The remote's buttons in Home Assistant: making the missing ones
+    readonly property var remoteKeys: [
+        { key: "up", label: "Up", icon: "mdi:arrow-up-bold" },
+        { key: "down", label: "Down", icon: "mdi:arrow-down-bold" },
+        { key: "left", label: "Left", icon: "mdi:arrow-left-bold" },
+        { key: "right", label: "Right", icon: "mdi:arrow-right-bold" },
+        { key: "ok", label: "OK", icon: "mdi:circle-medium" },
+        { key: "back", label: "Back", icon: "mdi:arrow-u-left-top" },
+        { key: "home", label: "Home", icon: "mdi:home" },
+        { key: "play_pause", label: "Play/Pause", icon: "mdi:play-pause" },
+    ]
+    readonly property var missingRemoteKeys: remoteKeys.filter(item =>
+        !buttons.some(button => button.id === "input_button." + Config.remotePrefix + "_" + item.key))
+    property bool makingButtons: false
+    property string remoteProblem: ""
+
+    function makeRemoteButtons(): void {
+        remoteProblem = "";
+        makingButtons = true;
+        if (HomeAssistant.connected) {
+            createNextButton();
+        } else {
+            // Making helpers needs the live connection, which opens while something is watched
+            HomeAssistant.watch(["input_button." + Config.remotePrefix + "_up"]);
+        }
+    }
+
+    function createNextButton(): void {
+        const item = missingRemoteKeys[0];
+        if (item === undefined) {
+            makingButtons = false;
+            return;
+        }
+        // Home Assistant makes the entity id from the name, so the name follows the prefix, in English
+        const words = Config.remotePrefix === "tv_remote" ? "TV remote" : Config.remotePrefix.replace(/_/g, " ");
+        HomeAssistant.createButton(words + " " + item.label, item.icon, (error, entityId) => {
+            if (error.length > 0) {
+                root.remoteProblem = error;
+                root.makingButtons = false;
+                return;
+            }
+            root.buttons = root.buttons.concat([{ id: entityId, name: words + " " + item.label }]);
+            root.createNextButton();
+        });
+    }
+
+    Connections {
+        target: HomeAssistant
+        function onConnectedChanged(): void {
+            if (root.makingButtons && HomeAssistant.connected) {
+                root.createNextButton();
+            } else if (root.makingButtons && HomeAssistant.problem.length > 0) {
+                root.remoteProblem = HomeAssistant.problem;
+                root.makingButtons = false;
+            }
+        }
+    }
     property string loadError: ""
 
     // Doorbell-like entities first, then the rest
@@ -298,6 +356,42 @@ BigscreenUI.ScrollablePage {
             model: [i18n("None")].concat(root.buttons.map(item => item.name))
             currentIndex: Config.wakeButton.length > 0 ? root.buttons.findIndex(item => item.id === Config.wakeButton) + 1 : 0
             onActivated: index => Config.wakeButton = index > 0 ? root.buttons[index - 1].id : ""
+        }
+
+        BigscreenUI.Label {
+            Layout.fillWidth: true
+            Layout.topMargin: Kirigami.Units.largeSpacing * 2
+            text: i18n("Remote from Home Assistant")
+            type: BigscreenUI.Label.Section
+        }
+        BigscreenUI.Label {
+            Layout.fillWidth: true
+            Layout.bottomMargin: Kirigami.Units.largeSpacing
+            text: i18n("Buttons on a Home Assistant dashboard can move around Plasma Bigscreen like the remote: up, down, left, right, OK, back, home and play or pause. Each is a Button helper in Home Assistant, named %1 and so on.", "input_button." + Config.remotePrefix + "_up")
+            color: Kirigami.Theme.disabledTextColor
+            wrapMode: Text.Wrap
+        }
+        BigscreenUI.SwitchDelegate {
+            Layout.fillWidth: true
+            enabled: HomeAssistant.signedIn
+            icon.name: "input-gamepad"
+            text: i18n("Remote from Home Assistant")
+            description: Config.homeAssistantRemote && root.missingRemoteKeys.length > 0 && root.buttons.length > 0
+                ? i18n("Home Assistant doesn't have all the buttons yet: %1", root.missingRemoteKeys.map(item => item.label).join(", "))
+                : i18n("Presses this computer's keys when the buttons are pressed")
+            checked: Config.homeAssistantRemote
+            onToggled: Config.homeAssistantRemote = checked
+        }
+        BigscreenUI.ButtonDelegate {
+            Layout.fillWidth: true
+            visible: root.missingRemoteKeys.length > 0
+            enabled: HomeAssistant.signedIn && !root.makingButtons
+            icon.name: "list-add"
+            text: i18n("Make the buttons in Home Assistant")
+            description: root.makingButtons ? i18n("Making them…")
+                : root.remoteProblem.length > 0 ? i18n("Couldn't make them: %1. It needs an administrator's account in Home Assistant; otherwise make them under Settings, Devices & services, Helpers.", root.remoteProblem)
+                : i18np("Adds the missing button", "Adds the %1 missing buttons", root.missingRemoteKeys.length)
+            onClicked: root.makeRemoteButtons()
         }
 
         BigscreenUI.Label {
