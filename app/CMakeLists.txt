@@ -1,5 +1,7 @@
 qt_add_executable(planksecurity
     main.cpp
+    translations.cpp
+    translations.h
     config.cpp
     config.h
     homeassistant.cpp

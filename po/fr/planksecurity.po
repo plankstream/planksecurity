@@ -1,0 +1,551 @@
+# Starter translation of planksecurity, written to be reviewed by native speakers.
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: planksecurity\n"
+"PO-Revision-Date: 2026-12-26 20:43+0000\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: app/homeassistant.cpp:37
+#, kde-format
+msgid "Home Assistant can't be reached at that address."
+msgstr "Home Assistant est injoignable à cette adresse."
+
+#: app/homeassistant.cpp:40
+#, kde-format
+msgid "Home Assistant's certificate isn't trusted by this computer."
+msgstr "Cet ordinateur ne fait pas confiance au certificat de Home Assistant."
+
+#: app/homeassistant.cpp:94 app/homeassistant.cpp:98
+#, kde-format
+msgid "The connection to Home Assistant closed."
+msgstr "La connexion à Home Assistant s'est fermée."
+
+#: app/homeassistant.cpp:101
+#, kde-format
+msgid "Can't reach Home Assistant; trying again."
+msgstr "Home Assistant est injoignable ; nouvelle tentative."
+
+#: app/homeassistant.cpp:256
+#, kde-format
+msgid "Type Home Assistant's address."
+msgstr "Saisissez l'adresse de Home Assistant."
+
+#: app/homeassistant.cpp:266
+#, kde-format
+msgid "That doesn't look like Home Assistant."
+msgstr "Cela ne ressemble pas à Home Assistant."
+
+#: app/homeassistant.cpp:285
+#, kde-format
+msgid "Sign in again."
+msgstr "Reconnectez-vous."
+
+#: app/homeassistant.cpp:307
+#, kde-format
+msgid "The user name or password isn't right."
+msgstr "Le nom d'utilisateur ou le mot de passe est incorrect."
+
+#: app/homeassistant.cpp:309
+#, kde-format
+msgid "That code isn't right."
+msgstr "Ce code est incorrect."
+
+#: app/homeassistant.cpp:318
+#, kde-format
+msgid "Signing in was stopped (%1). Try again."
+msgstr "La connexion a été interrompue (%1). Réessayez."
+
+#: app/homeassistant.cpp:327
+#, kde-format
+msgid "Home Assistant didn't give a token."
+msgstr "Home Assistant n'a pas fourni de jeton."
+
+#: app/homeassistant.cpp:359
+#, kde-format
+msgid "Home Assistant didn't accept that token."
+msgstr "Home Assistant n'a pas accepté ce jeton."
+
+#: app/homeassistant.cpp:391
+#, kde-format
+msgid "Not signed in to Home Assistant."
+msgstr "Non connecté à Home Assistant."
+
+#: app/homeassistant.cpp:407
+#, kde-format
+msgid "Home Assistant signed this TV out. Sign in again."
+msgstr "Home Assistant a déconnecté ce téléviseur. Reconnectez-vous."
+
+#: app/homeassistant.cpp:457 app/homeassistant.cpp:505
+#: app/homeassistant.cpp:609 app/homeassistant.cpp:624
+#, kde-format
+msgid "Not connected to Home Assistant."
+msgstr "Pas de connexion à Home Assistant."
+
+#: app/homeassistant.cpp:463
+#, kde-format
+msgid "Home Assistant has no stream for that camera."
+msgstr "Home Assistant n'a pas de flux pour cette caméra."
+
+#: app/homeassistant.cpp:511
+#, kde-format
+msgid "Home Assistant has no device for that TV."
+msgstr "Home Assistant n'a pas d'appareil pour ce téléviseur."
+
+#: app/homeassistant.cpp:646
+#, kde-format
+msgid "Home Assistant didn't accept the sign-in. Sign in again."
+msgstr "Home Assistant n'a pas accepté la connexion. Reconnectez-vous."
+
+#: app/homeassistant.cpp:673 app/homeassistant.cpp:679
+#, kde-format
+msgid "Home Assistant refused."
+msgstr "Home Assistant a refusé."
+
+#: app/main.cpp:29 app/qml/Main.qml:19
+#, kde-format
+msgid "PlankSecurity"
+msgstr "PlankSecurity"
+
+#: app/main.cpp:31
+#, kde-format
+msgid "Shows the doorbell camera in a corner of the TV when someone rings"
+msgstr ""
+"Affiche la caméra de la sonnette dans un coin du téléviseur quand quelqu'un "
+"sonne"
+
+#: app/main.cpp:33
+#, kde-format
+msgid "© 2026 PlankSecurity contributors"
+msgstr "© 2026 Contributeurs de PlankSecurity"
+
+#: app/main.cpp:34
+#, kde-format
+msgid "Not made by KDE, Home Assistant or Frigate."
+msgstr "Non réalisé par KDE, Home Assistant ou Frigate."
+
+#: app/main.cpp:44
+#, kde-format
+msgid "Run in the background, showing the camera when the doorbell rings"
+msgstr ""
+"Fonctionner en arrière-plan et afficher la caméra quand la sonnette retentit"
+
+#: app/qml/Doorbell.qml:63 app/qml/Doorbell.qml:219
+#: app/qml/SettingsPage.qml:146
+#, kde-format
+msgid "Doorbell"
+msgstr "Sonnette"
+
+#: app/qml/Doorbell.qml:199
+#, kde-format
+msgid "The camera can't be shown: %1"
+msgstr "La caméra ne peut pas être affichée : %1"
+
+#: app/qml/Doorbell.qml:199
+#, kde-format
+msgid "Someone's at the door…"
+msgstr "Quelqu'un est à la porte…"
+
+#: app/qml/SettingsPage.qml:98
+#, kde-format
+msgid "Plank Security"
+msgstr "Plank Security"
+
+#: app/qml/SettingsPage.qml:104
+#, kde-format
+msgid ""
+"When someone rings, the doorbell camera shows in a corner of the TV over "
+"whatever is playing, and goes away by itself. The remote keeps working the "
+"show behind it."
+msgstr ""
+"Quand quelqu'un sonne, la caméra de la sonnette s'affiche dans un coin du "
+"téléviseur par-dessus ce qui est en cours, puis disparaît d'elle-même. La "
+"télécommande continue de contrôler ce qui est derrière."
+
+#: app/qml/SettingsPage.qml:114
+#, kde-format
+msgid "Home Assistant"
+msgstr "Home Assistant"
+
+#: app/qml/SettingsPage.qml:117
+#, kde-format
+msgid "Not signed in. Select to sign in."
+msgstr "Non connecté. Sélectionnez pour vous connecter."
+
+#: app/qml/SettingsPage.qml:122
+#, kde-format
+msgid "Signed in at %1"
+msgstr "Connecté à %1"
+
+#: app/qml/SettingsPage.qml:137
+#, kde-format
+msgid "Show the doorbell camera"
+msgstr "Afficher la caméra de la sonnette"
+
+#: app/qml/SettingsPage.qml:138
+#, kde-format
+msgid "Only in Plasma Bigscreen; this is the desktop session"
+msgstr "Seulement dans Plasma Bigscreen ; ceci est la session de bureau"
+
+#: app/qml/SettingsPage.qml:147
+#, kde-format
+msgid "Choose what turns on when someone rings"
+msgstr "Choisissez ce qui s'active quand quelqu'un sonne"
+
+#: app/qml/SettingsPage.qml:156
+#, kde-format
+msgid "Camera"
+msgstr "Caméra"
+
+#: app/qml/SettingsPage.qml:157
+#, kde-format
+msgid "Choose the camera to show"
+msgstr "Choisissez la caméra à afficher"
+
+#: app/qml/SettingsPage.qml:165 app/qml/SettingsPage.qml:328
+#, kde-format
+msgid "Faster stream address"
+msgstr "Adresse de flux plus rapide"
+
+#: app/qml/SettingsPage.qml:166
+#, kde-format
+msgid ""
+"Optional, such as Frigate's rtsp://frigate:8554/front_door. Without it, the "
+"stream comes through Home Assistant, a few seconds slower."
+msgstr ""
+"Facultatif, par exemple rtsp://frigate:8554/front_door de Frigate. Sans "
+"elle, le flux passe par Home Assistant, quelques secondes plus lent."
+
+#: app/qml/SettingsPage.qml:171
+#, kde-format
+msgid "Top left"
+msgstr "En haut à gauche"
+
+#: app/qml/SettingsPage.qml:171
+#, kde-format
+msgid "Top right"
+msgstr "En haut à droite"
+
+#: app/qml/SettingsPage.qml:171
+#, kde-format
+msgid "Bottom left"
+msgstr "En bas à gauche"
+
+#: app/qml/SettingsPage.qml:171
+#, kde-format
+msgid "Bottom right"
+msgstr "En bas à droite"
+
+#: app/qml/SettingsPage.qml:174
+#, kde-format
+msgid "Corner"
+msgstr "Coin"
+
+#: app/qml/SettingsPage.qml:183
+#, kde-format
+msgid "Size"
+msgstr "Taille"
+
+#: app/qml/SettingsPage.qml:184
+#, kde-format
+msgid "Small"
+msgstr "Petite"
+
+#: app/qml/SettingsPage.qml:184
+#, kde-format
+msgid "Medium"
+msgstr "Moyenne"
+
+#: app/qml/SettingsPage.qml:184
+#, kde-format
+msgid "Large"
+msgstr "Grande"
+
+#: app/qml/SettingsPage.qml:192
+#, kde-format
+msgid "Stays up for"
+msgstr "Reste affichée pendant"
+
+#: app/qml/SettingsPage.qml:193
+#, kde-format
+msgid "%1 second"
+msgid_plural "%1 seconds"
+msgstr[0] "%1 seconde"
+msgstr[1] "%1 secondes"
+
+#: app/qml/SettingsPage.qml:193
+#, kde-format
+msgid "%1 minute"
+msgid_plural "%1 minutes"
+msgstr[0] "%1 minute"
+msgstr[1] "%1 minutes"
+
+#: app/qml/SettingsPage.qml:200
+#, kde-format
+msgid "Camera sound"
+msgstr "Son de la caméra"
+
+#: app/qml/SettingsPage.qml:201
+#, kde-format
+msgid "Plays the doorbell camera's microphone over the TV's sound"
+msgstr ""
+"Joue le micro de la caméra de la sonnette par-dessus le son du téléviseur"
+
+#: app/qml/SettingsPage.qml:208
+#, kde-format
+msgid "Also on the desktop"
+msgstr "Aussi sur le bureau"
+
+#: app/qml/SettingsPage.qml:209
+#, kde-format
+msgid ""
+"Shows it in the Plasma desktop session too, not only in Plasma Bigscreen"
+msgstr ""
+"L'affiche aussi dans la session de bureau Plasma, pas seulement dans Plasma "
+"Bigscreen"
+
+#: app/qml/SettingsPage.qml:218
+#, kde-format
+msgid "Show it now"
+msgstr "Afficher maintenant"
+
+#: app/qml/SettingsPage.qml:219
+#, kde-format
+msgid "Shows the camera the way a ring does"
+msgstr "Affiche la caméra comme le fait une sonnerie"
+
+#: app/qml/SettingsPage.qml:219
+#, kde-format
+msgid "Starting the part that shows the camera…"
+msgstr "Démarrage de la partie qui affiche la caméra…"
+
+#: app/qml/SettingsPage.qml:225
+#, kde-format
+msgid "TV"
+msgstr "Téléviseur"
+
+#: app/qml/SettingsPage.qml:231
+#, kde-format
+msgid ""
+"Home Assistant can turn the TV on and switch it to this computer, for TVs it "
+"can wake over the network. On the TV, allow it to be turned on over the "
+"network: on Samsung TVs this is Power On with Mobile."
+msgstr ""
+"Home Assistant peut allumer le téléviseur et le basculer sur cet ordinateur, "
+"pour les téléviseurs qu'il peut réveiller par le réseau. Sur le téléviseur, "
+"autorisez l'allumage par le réseau : chez Samsung, c'est Power On with "
+"Mobile."
+
+#: app/qml/SettingsPage.qml:239
+#, kde-format
+msgid "This TV"
+msgstr "Ce téléviseur"
+
+#: app/qml/SettingsPage.qml:240
+#, kde-format
+msgid "Choose the TV this computer is plugged into"
+msgstr "Choisissez le téléviseur auquel cet ordinateur est branché"
+
+#: app/qml/SettingsPage.qml:249
+#, kde-format
+msgid "Turn on the TV"
+msgstr "Allumer le téléviseur"
+
+#: app/qml/SettingsPage.qml:250
+#, kde-format
+msgid "When Plasma Bigscreen starts and when this computer wakes"
+msgstr "Au démarrage de Plasma Bigscreen et au réveil de cet ordinateur"
+
+#: app/qml/SettingsPage.qml:258
+#, kde-format
+msgid "Switch to input"
+msgstr "Basculer sur l'entrée"
+
+#: app/qml/SettingsPage.qml:260
+#, kde-format
+msgid "Home Assistant has no remote for this TV, so the input can't be changed"
+msgstr ""
+"Home Assistant n'a pas de télécommande pour ce téléviseur, l'entrée ne peut "
+"donc pas être changée"
+
+#: app/qml/SettingsPage.qml:262
+#, kde-format
+msgid "Leave it as it is"
+msgstr "La laisser telle quelle"
+
+#: app/qml/SettingsPage.qml:262
+#, kde-format
+msgid "HDMI 1"
+msgstr "HDMI 1"
+
+#: app/qml/SettingsPage.qml:262
+#, kde-format
+msgid "HDMI 2"
+msgstr "HDMI 2"
+
+#: app/qml/SettingsPage.qml:262
+#, kde-format
+msgid "HDMI 3"
+msgstr "HDMI 3"
+
+#: app/qml/SettingsPage.qml:262
+#, kde-format
+msgid "HDMI 4"
+msgstr "HDMI 4"
+
+#: app/qml/SettingsPage.qml:270
+#, kde-format
+msgid "Standby when this computer sleeps"
+msgstr "Veille quand cet ordinateur se met en veille"
+
+#: app/qml/SettingsPage.qml:271
+#, kde-format
+msgid "Puts the TV to standby as this computer goes to sleep"
+msgstr "Met le téléviseur en veille quand cet ordinateur se met en veille"
+
+#: app/qml/SettingsPage.qml:279
+#, kde-format
+msgid "Turn on the TV now"
+msgstr "Allumer le téléviseur maintenant"
+
+#: app/qml/SettingsPage.qml:280
+#, kde-format
+msgid "Turns it on and switches the input, the way waking this computer does"
+msgstr "L'allume et bascule l'entrée, comme au réveil de cet ordinateur"
+
+#: app/qml/SettingsPage.qml:280
+#, kde-format
+msgid "Starting the part that turns it on…"
+msgstr "Démarrage de la partie qui l'allume…"
+
+#: app/qml/SettingsPage.qml:287 app/qml/SettingsPage.qml:297
+#, kde-format
+msgid "Language"
+msgstr "Langue"
+
+#: app/qml/SettingsPage.qml:294
+#, kde-format
+msgctxt "@item:inlistbox language"
+msgid "System language"
+msgstr "Langue du système"
+
+#: app/qml/SettingsPage.qml:303
+#, kde-format
+msgid ""
+"To add a language, put its translation (such as de.po) in %1 and restart "
+"PlankSecurity. The camera window changes from the next sign-in."
+msgstr ""
+"Pour ajouter une langue, placez sa traduction (par exemple de.po) dans %1 et "
+"redémarrez PlankSecurity. La fenêtre de la caméra change à partir de la "
+"prochaine connexion."
+
+#: app/qml/SettingsPage.qml:312
+#, kde-format
+msgid "Restart to change the language"
+msgstr "Redémarrer pour changer de langue"
+
+#: app/qml/SettingsPage.qml:319
+#, kde-format
+msgid "Done"
+msgstr "Terminé"
+
+#: app/qml/SettingsPage.qml:320
+#, kde-format
+msgid ""
+"Your choices are saved as you make them. The camera still shows when someone "
+"rings."
+msgstr ""
+"Vos choix sont enregistrés au fur et à mesure. La caméra s'affiche toujours "
+"quand quelqu'un sonne."
+
+#: app/qml/SettingsPage.qml:341
+#, kde-format
+msgid ""
+"Frigate can send the camera straight to the TV, which starts faster than "
+"through Home Assistant. Its address is usually rtsp:// then Frigate's "
+"address, :8554/ and the camera's name in Frigate. Leave it empty to use Home "
+"Assistant."
+msgstr ""
+"Frigate peut envoyer la caméra directement au téléviseur, ce qui démarre "
+"plus vite qu'en passant par Home Assistant. Son adresse est généralement "
+"rtsp://, puis l'adresse de Frigate, :8554/ et le nom de la caméra dans "
+"Frigate. Laissez vide pour utiliser Home Assistant."
+
+#: app/qml/SignInPage.qml:64
+#, kde-format
+msgid "Sign in to Home Assistant"
+msgstr "Se connecter à Home Assistant"
+
+#: app/qml/SignInPage.qml:70
+#, kde-format
+msgid ""
+"Make a long-lived access token in Home Assistant, under your profile's "
+"Security tab, and type it here."
+msgstr ""
+"Créez un jeton d'accès longue durée dans Home Assistant, dans l'onglet "
+"Sécurité de votre profil, et saisissez-le ici."
+
+#: app/qml/SignInPage.qml:71
+#, kde-format
+msgid ""
+"Use a Home Assistant user. Its password is never kept on this computer, only "
+"a token that you can remove in Home Assistant, under your profile's Security "
+"tab."
+msgstr ""
+"Utilisez un utilisateur Home Assistant. Son mot de passe n'est jamais "
+"conservé sur cet ordinateur, seulement un jeton que vous pouvez supprimer "
+"dans Home Assistant, dans l'onglet Sécurité de votre profil."
+
+#: app/qml/SignInPage.qml:80
+#, kde-format
+msgid "Address, such as 192.168.1.10 or homeassistant.local"
+msgstr "Adresse, par exemple 192.168.1.10 ou homeassistant.local"
+
+#: app/qml/SignInPage.qml:90
+#, kde-format
+msgid "User name"
+msgstr "Nom d'utilisateur"
+
+#: app/qml/SignInPage.qml:99
+#, kde-format
+msgid "Password"
+msgstr "Mot de passe"
+
+#: app/qml/SignInPage.qml:107
+#, kde-format
+msgid "Code from your authenticator app"
+msgstr "Code de votre application d'authentification"
+
+#: app/qml/SignInPage.qml:115
+#, kde-format
+msgid "Long-lived access token"
+msgstr "Jeton d'accès longue durée"
+
+#: app/qml/SignInPage.qml:129
+#, kde-format
+msgid "Confirm"
+msgstr "Confirmer"
+
+#: app/qml/SignInPage.qml:129
+#, kde-format
+msgid "Sign in"
+msgstr "Se connecter"
+
+#: app/qml/SignInPage.qml:136
+#, kde-format
+msgid "Use a user name instead"
+msgstr "Utiliser plutôt un nom d'utilisateur"
+
+#: app/qml/SignInPage.qml:136
+#, kde-format
+msgid "Use an access token instead"
+msgstr "Utiliser plutôt un jeton d'accès"
+
+#: app/qml/SignInPage.qml:146
+#, kde-format
+msgid "Sign out"
+msgstr "Se déconnecter"

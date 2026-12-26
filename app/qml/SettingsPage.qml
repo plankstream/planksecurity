@@ -281,6 +281,38 @@ BigscreenUI.ScrollablePage {
             onClicked: Remote.backgroundRunning ? Remote.turnOnTvNow() : Remote.startBackground()
         }
 
+        BigscreenUI.Label {
+            Layout.fillWidth: true
+            Layout.topMargin: Kirigami.Units.largeSpacing * 2
+            text: i18n("Language")
+            type: BigscreenUI.Label.Section
+        }
+        BigscreenUI.ComboBoxDelegate {
+            id: languageDelegate
+
+            // The system's language first, then each language there's a translation for
+            readonly property var choices: [{ code: "", name: i18nc("@item:inlistbox language", "System language") }].concat(Translations.languages)
+
+            Layout.fillWidth: true
+            text: i18n("Language")
+            icon.name: "preferences-desktop-locale"
+            model: choices
+            textRole: "name"
+            valueRole: "code"
+            currentIndex: Math.max(0, choices.findIndex(choice => choice.code === Translations.language))
+            descriptionItem.text: i18n("To add a language, put its translation (such as de.po) in %1 and restart PlankSecurity. The camera window changes from the next sign-in.", Translations.folder)
+
+            onActivated: index => Translations.language = choices[index].code
+        }
+
+        BigscreenUI.ButtonDelegate {
+            Layout.fillWidth: true
+            visible: Translations.restartNeeded
+            icon.name: "view-refresh"
+            text: i18n("Restart to change the language")
+            onClicked: Translations.restart()
+        }
+
         BigscreenUI.ButtonDelegate {
             Layout.fillWidth: true
             icon.name: "dialog-ok-apply"

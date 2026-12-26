@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: 2026 PlankSecurity contributors
 // SPDX-License-Identifier: GPL-2.0-or-later
 
+#include "translations.h"
+
 #include <KAboutData>
 #include <KLocalizedQmlContext>
 #include <KLocalizedString>
@@ -21,6 +23,8 @@ int main(int argc, char *argv[])
     QGuiApplication application(argc, argv);
 
     KLocalizedString::setApplicationDomain("planksecurity");
+    // Dropped-in translations and the chosen language, before anything is translated
+    Translations::setup("planksecurity");
     KAboutData aboutData(u"planksecurity"_s,
                          i18n("PlankSecurity"),
                          QStringLiteral(PROJECT_VERSION),
