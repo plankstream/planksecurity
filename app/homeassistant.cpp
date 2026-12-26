@@ -93,6 +93,10 @@ HomeAssistant::HomeAssistant(QObject *parent)
         for (const Reply &reply : pending) {
             reply(i18n("The connection to Home Assistant closed."), {});
         }
+        const auto pendingRaw = std::exchange(m_pendingRaw, {});
+        for (const RawReply &reply : pendingRaw) {
+            reply(i18n("The connection to Home Assistant closed."), {});
+        }
         const bool wanted = !m_watched.isEmpty() && signedIn();
         setConnected(false, wanted ? (m_problem.isEmpty() ? i18n("Can't reach Home Assistant; trying again.") : m_problem) : QString());
         if (wanted && !m_reconnect.isActive()) {
@@ -463,6 +467,84 @@ void HomeAssistant::cameraStream(const QString &entityId, const QJSValue &callba
     });
 }
 
+void HomeAssistant::callService(const QString &domain, const QString &service, const QVariantMap &data, const QJSValue &callback)
+{
+    withToken([this, domain, service, data, callback](const QString &error) {
+        if (!error.isEmpty()) {
+            call(callback, {error});
+            return;
+        }
+        QNetworkRequest request(QUrl(m_address + u"/api/services/"_s + domain + u'/' + service));
+        request.setRawHeader("Authorization", "Bearer " + m_accessToken.toUtf8());
+        request.setHeader(QNetworkRequest::ContentTypeHeader, u"application/json"_s);
+        request.setTransferTimeout(15000);
+        QNetworkReply *reply = m_network.post(request, QJsonDocument(QJsonObject::fromVariantMap(data)).toJson(QJsonDocument::Compact));
+        connect(reply, &QNetworkReply::finished, this, [this, reply, callback] {
+            reply->deleteLater();
+            const int status = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+            if (status == 0) {
+                call(callback, {networkError(reply)});
+            } else if (status >= 400) {
+                const QString message = QJsonDocument::fromJson(reply->readAll()).object().value("message"_L1).toString();
+                call(callback, {message.isEmpty() ? reply->errorString() : message});
+            } else {
+                call(callback, {QString()});
+            }
+        });
+    });
+}
+
+QString HomeAssistant::stateOf(const QString &entityId) const
+{
+    return m_states.value(entityId);
+}
+
+void HomeAssistant::deviceDetails(const QString &entityId, const QJSValue &callback)
+{
+    if (!m_connected) {
+        call(callback, {m_problem.isEmpty() ? i18n("Not connected to Home Assistant.") : m_problem, QString(), QString()});
+        return;
+    }
+    sendMessage({{u"type"_s, u"config/entity_registry/get"_s}, {u"entity_id"_s, entityId}}, [this, callback](const QString &error, const QJsonObject &entity) {
+        const QString deviceId = entity.value("device_id"_L1).toString();
+        if (!error.isEmpty() || deviceId.isEmpty()) {
+            call(callback, {error.isEmpty() ? i18n("Home Assistant has no device for that TV.") : error, QString(), QString()});
+            return;
+        }
+        // The list commands answer with an array, which a reply here doesn't carry, so they're read raw
+        sendRaw({{u"type"_s, u"config/device_registry/list"_s}}, [this, callback, deviceId](const QString &error, const QJsonValue &devices) {
+            QString mac;
+            for (const QJsonValue &value : devices.toArray()) {
+                const QJsonObject device = value.toObject();
+                if (device.value("id"_L1).toString() != deviceId) {
+                    continue;
+                }
+                for (const QJsonValue &connection : device.value("connections"_L1).toArray()) {
+                    const QJsonArray pair = connection.toArray();
+                    if (pair.size() == 2 && pair.at(0).toString() == "mac"_L1) {
+                        mac = pair.at(1).toString();
+                    }
+                }
+            }
+            if (!error.isEmpty()) {
+                call(callback, {error, QString(), QString()});
+                return;
+            }
+            sendRaw({{u"type"_s, u"config/entity_registry/list_for_display"_s}}, [callback, deviceId, mac](const QString &error, const QJsonValue &result) {
+                QString remote;
+                for (const QJsonValue &value : result.toObject().value("entities"_L1).toArray()) {
+                    const QJsonObject entity = value.toObject();
+                    const QString id = entity.value("ei"_L1).toString();
+                    if (entity.value("di"_L1).toString() == deviceId && id.startsWith("remote."_L1)) {
+                        remote = id;
+                    }
+                }
+                call(callback, {error, mac, remote});
+            });
+        });
+    });
+}
+
 void HomeAssistant::watch(const QStringList &entityIds)
 {
     QStringList ids = entityIds;
@@ -536,6 +618,18 @@ void HomeAssistant::sendMessage(QJsonObject message, const Reply &reply)
     m_socket.sendTextMessage(QString::fromUtf8(QJsonDocument(message).toJson(QJsonDocument::Compact)));
 }
 
+void HomeAssistant::sendRaw(QJsonObject message, const RawReply &reply)
+{
+    if (m_socket.state() != QAbstractSocket::ConnectedState) {
+        reply(i18n("Not connected to Home Assistant."), {});
+        return;
+    }
+    const int id = m_nextId++;
+    message.insert(u"id"_s, id);
+    m_pendingRaw.insert(id, reply);
+    m_socket.sendTextMessage(QString::fromUtf8(QJsonDocument(message).toJson(QJsonDocument::Compact)));
+}
+
 void HomeAssistant::onSocketMessage(const QString &text)
 {
     m_lastMessage = QDateTime::currentDateTimeUtc();
@@ -574,6 +668,12 @@ void HomeAssistant::onSocketMessage(const QString &text)
 
     const int id = message.value("id"_L1).toInt();
     if (type == "result"_L1) {
+        if (const auto raw = m_pendingRaw.take(id)) {
+            const bool success = message.value("success"_L1).toBool();
+            raw(success ? QString() : message.value("error"_L1).toObject().value("message"_L1).toString(i18n("Home Assistant refused.")),
+                message.value("result"_L1));
+            return;
+        }
         if (const auto reply = m_pending.take(id)) {
             const bool success = message.value("success"_L1).toBool();
             reply(success ? QString() : message.value("error"_L1).toObject().value("message"_L1).toString(i18n("Home Assistant refused.")),

@@ -63,6 +63,14 @@ public:
     // A stream of a camera, through Home Assistant: callback(error, url). Needs the live connection.
     Q_INVOKABLE void cameraStream(const QString &entityId, const QJSValue &callback);
 
+    // Calls a Home Assistant action, such as media_player.turn_off with { entity_id }: callback(error)
+    Q_INVOKABLE void callService(const QString &domain, const QString &service, const QVariantMap &data, const QJSValue &callback = QJSValue());
+    // A watched entity's state as last reported, or "" when not known
+    Q_INVOKABLE QString stateOf(const QString &entityId) const;
+    // A media player's device: callback(error, mac, remote), its network address for Wake-on-LAN and
+    // the remote entity that sends its keys, either "" when it has none. Needs the live connection.
+    Q_INVOKABLE void deviceDetails(const QString &entityId, const QJSValue &callback);
+
     // Keeps the live connection open for these entities, reporting their changes; none closes it
     Q_INVOKABLE void watch(const QStringList &entityIds);
 
@@ -74,6 +82,7 @@ Q_SIGNALS:
 
 private:
     using Reply = std::function<void(const QString &error, const QJsonObject &result)>;
+    using RawReply = std::function<void(const QString &error, const QJsonValue &result)>;
 
     void loadAccount();
     void saveAccount();
@@ -89,6 +98,7 @@ private:
     void closeSocket();
     void onSocketMessage(const QString &text);
     void sendMessage(QJsonObject message, const Reply &reply = {});
+    void sendRaw(QJsonObject message, const RawReply &reply);
     void setConnected(bool connected, const QString &problem = {});
 
     static void call(const QJSValue &callback, const QJSValueList &arguments);
@@ -111,6 +121,7 @@ private:
     QStringList m_watched;
     QHash<QString, QString> m_states;
     QHash<int, Reply> m_pending;
+    QHash<int, RawReply> m_pendingRaw;
     int m_nextId = 1;
     int m_subscriptionId = 0;
     bool m_connected = false;

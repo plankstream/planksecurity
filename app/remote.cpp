@@ -53,6 +53,11 @@ void Remote::showNow()
     QDBusConnection::sessionBus().asyncCall(QDBusMessage::createMethodCall(Service, Path, u"io.github.plankstream.PlankSecurity.Doorbell"_s, u"Show"_s));
 }
 
+void Remote::turnOnTvNow()
+{
+    QDBusConnection::sessionBus().asyncCall(QDBusMessage::createMethodCall(Service, Path, u"io.github.plankstream.PlankSecurity.Doorbell"_s, u"TurnOnTv"_s));
+}
+
 void Remote::startBackground()
 {
     if (!m_running) {
@@ -63,4 +68,9 @@ void Remote::startBackground()
 void Remote::Show()
 {
     Q_EMIT showRequested();
+}
+
+void Remote::TurnOnTv()
+{
+    Q_EMIT turnOnTvRequested();
 }

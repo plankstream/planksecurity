@@ -12,6 +12,8 @@
     <p>Shows a doorbell camera from Home Assistant, such as a Frigate camera, in a corner of the TV when
     someone rings, over whatever is playing in Plasma Bigscreen. The remote keeps working the show behind
     it, and it goes away by itself.</p>
+    <p>It can also turn the TV on through Home Assistant when Plasma Bigscreen starts or the computer wakes,
+    and switch it to the computer's HDMI input.</p>
     <p>Not made by KDE, Home Assistant or Frigate.</p>
   </description>
   <url type="homepage">https://github.com/plankstream/planksecurity</url>

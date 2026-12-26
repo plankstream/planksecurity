@@ -17,6 +17,19 @@ Not made by KDE, Home Assistant or Frigate.
   busctl --user call io.github.plankstream.PlankSecurity /Doorbell io.github.plankstream.PlankSecurity.Doorbell Show
   ```
 
+## Turning the TV on
+
+PlankSecurity can also turn the TV on when Plasma Bigscreen starts and whenever the computer wakes, then switch it to the computer's HDMI input, so the TV's own remote isn't needed. It can put the TV to standby when the computer sleeps, too.
+
+- The TV has to be in Home Assistant, with an integration that talks to it over your network, such as Home Assistant's **Samsung Smart TV** integration. Choose it under **This TV**.
+- A TV in standby doesn't listen for commands, so it's woken with Wake-on-LAN, sent from the computer and through Home Assistant. The TV must allow this: on Samsung TVs, turn on **Power On with Mobile** (on many models under Settings → General → Network → Expert Settings).
+- The input is switched with the TV's HDMI key, through the remote entity Home Assistant has for the TV. The TV's network address and remote are found in Home Assistant once, when the TV is chosen.
+- **Turn on the TV now** in the settings does the same as waking the computer. Anything else can do the same over D-Bus:
+
+  ```
+  busctl --user call io.github.plankstream.PlankSecurity /Doorbell io.github.plankstream.PlankSecurity.Doorbell TurnOnTv
+  ```
+
 ## Settings
 
 | Setting | |
@@ -26,7 +39,11 @@ Not made by KDE, Home Assistant or Frigate.
 | Faster stream address | Optional. Frigate's restream, `rtsp://<frigate address>:8554/<camera name>`, starts in a second or two; through Home Assistant takes a few more |
 | Corner, Size, Stays up for | Where it shows, how big, and for how long |
 | Camera sound | Plays the camera's microphone over the TV's sound; off by default |
-| Also on the desktop | Shows it in the Plasma desktop session too |
+| Also on the desktop | Shows it, and turns the TV on, in the Plasma desktop session too |
+| This TV | The Home Assistant media player for the TV this computer is plugged into |
+| Turn on the TV | When Plasma Bigscreen starts and when the computer wakes; off by default |
+| Switch to input | Leave it as it is, or HDMI 1 to 4 |
+| Standby when this computer sleeps | Puts the TV to standby as the computer goes to sleep; off by default |
 
 ## Installing on openSUSE
 

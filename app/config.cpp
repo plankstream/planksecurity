@@ -158,6 +158,72 @@ void Config::setSound(bool value)
     setValue(u"Window/Sound"_s, value);
 }
 
+QString Config::tvEntity() const
+{
+    return value(u"TV/Entity"_s, QString()).toString();
+}
+
+void Config::setTvEntity(const QString &value)
+{
+    if (value == tvEntity()) {
+        return;
+    }
+    // What was found for another TV doesn't fit this one
+    m_settings.remove(u"TV/Mac"_s);
+    m_settings.remove(u"TV/Remote"_s);
+    setValue(u"TV/Entity"_s, value);
+}
+
+bool Config::tvTurnOn() const
+{
+    return value(u"TV/TurnOn"_s, false).toBool();
+}
+
+void Config::setTvTurnOn(bool value)
+{
+    setValue(u"TV/TurnOn"_s, value);
+}
+
+int Config::tvInput() const
+{
+    return qBound(0, value(u"TV/Input"_s, 0).toInt(), 4);
+}
+
+void Config::setTvInput(int value)
+{
+    setValue(u"TV/Input"_s, value);
+}
+
+bool Config::tvStandby() const
+{
+    return value(u"TV/Standby"_s, false).toBool();
+}
+
+void Config::setTvStandby(bool value)
+{
+    setValue(u"TV/Standby"_s, value);
+}
+
+QString Config::tvMac() const
+{
+    return value(u"TV/Mac"_s, QString()).toString();
+}
+
+void Config::setTvMac(const QString &value)
+{
+    setValue(u"TV/Mac"_s, value);
+}
+
+QString Config::tvRemote() const
+{
+    return value(u"TV/Remote"_s, QString()).toString();
+}
+
+void Config::setTvRemote(const QString &value)
+{
+    setValue(u"TV/Remote"_s, value);
+}
+
 bool Config::bigscreenSession() const
 {
     return qEnvironmentVariable("PLASMA_PLATFORM").contains(u"mediacenter"_s);

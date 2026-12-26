@@ -6,6 +6,8 @@ qt_add_executable(planksecurity
     homeassistant.h
     overlay.cpp
     overlay.h
+    power.cpp
+    power.h
     remote.cpp
     remote.h
 )
@@ -26,6 +28,7 @@ ecm_target_qml_sources(planksecurity SOURCES
     qml/Main.qml
     qml/SettingsPage.qml
     qml/SignInPage.qml
+    qml/TvPower.qml
 )
 
 qt_add_resources(planksecurity "icon"

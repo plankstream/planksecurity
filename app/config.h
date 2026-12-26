@@ -34,6 +34,17 @@ class Config : public QObject
     Q_PROPERTY(int seconds READ seconds WRITE setSeconds NOTIFY changed)
     // Plays the camera's sound
     Q_PROPERTY(bool sound READ sound WRITE setSound NOTIFY changed)
+    // The TV this computer is plugged into, a Home Assistant media player such as media_player.living_room_tv
+    Q_PROPERTY(QString tvEntity READ tvEntity WRITE setTvEntity NOTIFY changed)
+    // Turns the TV on when Plasma Bigscreen starts and when this computer wakes
+    Q_PROPERTY(bool tvTurnOn READ tvTurnOn WRITE setTvTurnOn NOTIFY changed)
+    // The input to switch the TV to once it's on: 0 leaves it, 1 to 4 are HDMI 1 to 4
+    Q_PROPERTY(int tvInput READ tvInput WRITE setTvInput NOTIFY changed)
+    // Puts the TV to standby when this computer goes to sleep
+    Q_PROPERTY(bool tvStandby READ tvStandby WRITE setTvStandby NOTIFY changed)
+    // Found in Home Assistant for the chosen TV: its network address, for Wake-on-LAN, and its remote entity
+    Q_PROPERTY(QString tvMac READ tvMac WRITE setTvMac NOTIFY changed)
+    Q_PROPERTY(QString tvRemote READ tvRemote WRITE setTvRemote NOTIFY changed)
     // Whether this is Plasma Bigscreen
     Q_PROPERTY(bool bigscreenSession READ bigscreenSession CONSTANT)
 
@@ -58,6 +69,18 @@ public:
     void setSeconds(int value);
     bool sound() const;
     void setSound(bool value);
+    QString tvEntity() const;
+    void setTvEntity(const QString &value);
+    bool tvTurnOn() const;
+    void setTvTurnOn(bool value);
+    int tvInput() const;
+    void setTvInput(int value);
+    bool tvStandby() const;
+    void setTvStandby(bool value);
+    QString tvMac() const;
+    void setTvMac(const QString &value);
+    QString tvRemote() const;
+    void setTvRemote(const QString &value);
     bool bigscreenSession() const;
 
 Q_SIGNALS:

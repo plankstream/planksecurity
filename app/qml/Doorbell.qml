@@ -15,7 +15,7 @@ Window {
     id: root
 
     // Shows only where chosen: always in Plasma Bigscreen, in the desktop session if asked
-    readonly property bool active: Config.enabled && (Config.bigscreenSession || Config.alsoOnDesktop)
+    readonly property bool active: Config.enabled && sessionAllowed
     readonly property bool shown: visible
     property string error: ""
     // The camera's width to height, once the stream says; 16:9 until then
@@ -73,11 +73,31 @@ Window {
         }
     }
 
-    // Watch the doorbell while it can show
+    // Shows only in Plasma Bigscreen, unless also wanted on the desktop
+    readonly property bool sessionAllowed: Config.bigscreenSession || Config.alsoOnDesktop
+
+    // Watch the doorbell while it can show, and the TV while it's turned on or off from here
     function updateWatch(): void {
-        HomeAssistant.watch(root.active && HomeAssistant.signedIn ? [Config.sensor] : []);
+        if (!HomeAssistant.signedIn) {
+            HomeAssistant.watch([]);
+            return;
+        }
+        const watched = [];
+        if (root.active) {
+            watched.push(Config.sensor);
+        }
+        if (tvPower.chosen) {
+            watched.push(Config.tvEntity);
+        }
+        HomeAssistant.watch(watched);
     }
     onActiveChanged: updateWatch()
+
+    TvPower {
+        id: tvPower
+        allowed: root.sessionAllowed
+        onChosenChanged: root.updateWatch()
+    }
     Connections {
         target: Config
         function onChanged(): void {

@@ -18,6 +18,7 @@ BigscreenUI.ScrollablePage {
     // From Home Assistant: [{ id, name, state }]
     property var sensors: []
     property var cameras: []
+    property var players: []
     property string loadError: ""
 
     // Doorbell-like entities first, then the rest
@@ -30,6 +31,7 @@ BigscreenUI.ScrollablePage {
         if (!HomeAssistant.signedIn) {
             sensors = [];
             cameras = [];
+            players = [];
             return;
         }
         HomeAssistant.entities(["binary_sensor", "event"], (error, found) => {
@@ -39,6 +41,12 @@ BigscreenUI.ScrollablePage {
         HomeAssistant.entities(["camera"], (error, found) => {
             root.loadError = error;
             root.cameras = error.length > 0 ? [] : root.sortDoorbellsFirst(found);
+        });
+        HomeAssistant.entities(["media_player"], (error, found) => {
+            root.loadError = error;
+            // TVs first
+            const likely = item => /\btv\b|television/i.test(item.id.replace(/_/g, " ") + " " + item.name);
+            root.players = error.length > 0 ? [] : found.filter(likely).concat(found.filter(item => !likely(item)));
         });
     }
 
@@ -211,6 +219,68 @@ BigscreenUI.ScrollablePage {
             description: Remote.backgroundRunning ? i18n("Shows the camera the way a ring does") : i18n("Starting the part that shows the camera…")
             onClicked: Remote.backgroundRunning ? Remote.showNow() : Remote.startBackground()
         }
+        BigscreenUI.Label {
+            Layout.fillWidth: true
+            Layout.topMargin: Kirigami.Units.largeSpacing * 2
+            text: i18n("TV")
+            type: BigscreenUI.Label.Section
+        }
+        BigscreenUI.Label {
+            Layout.fillWidth: true
+            Layout.bottomMargin: Kirigami.Units.largeSpacing
+            text: i18n("Home Assistant can turn the TV on and switch it to this computer, for TVs it can wake over the network. On the TV, allow it to be turned on over the network: on Samsung TVs this is Power On with Mobile.")
+            color: Kirigami.Theme.disabledTextColor
+            wrapMode: Text.Wrap
+        }
+        BigscreenUI.ComboBoxDelegate {
+            Layout.fillWidth: true
+            enabled: HomeAssistant.signedIn && root.players.length > 0
+            icon.name: "video-television"
+            text: i18n("This TV")
+            descriptionItem.text: Config.tvEntity.length > 0 ? root.nameOf(root.players, Config.tvEntity) : i18n("Choose the TV this computer is plugged into")
+            model: root.players.map(item => item.name)
+            currentIndex: root.players.findIndex(item => item.id === Config.tvEntity)
+            onActivated: index => Config.tvEntity = root.players[index].id
+        }
+        BigscreenUI.SwitchDelegate {
+            Layout.fillWidth: true
+            enabled: Config.tvEntity.length > 0
+            icon.name: "system-shutdown"
+            text: i18n("Turn on the TV")
+            description: i18n("When Plasma Bigscreen starts and when this computer wakes")
+            checked: Config.tvTurnOn
+            onToggled: Config.tvTurnOn = checked
+        }
+        BigscreenUI.ComboBoxDelegate {
+            Layout.fillWidth: true
+            enabled: Config.tvEntity.length > 0
+            icon.name: "video-display"
+            text: i18n("Switch to input")
+            descriptionItem.text: Config.tvInput > 0 && Config.tvRemote.length === 0 && Config.tvEntity.length > 0
+                ? i18n("Home Assistant has no remote for this TV, so the input can't be changed")
+                : model[Config.tvInput]
+            model: [i18n("Leave it as it is"), i18n("HDMI 1"), i18n("HDMI 2"), i18n("HDMI 3"), i18n("HDMI 4")]
+            currentIndex: Config.tvInput
+            onActivated: index => Config.tvInput = index
+        }
+        BigscreenUI.SwitchDelegate {
+            Layout.fillWidth: true
+            enabled: Config.tvEntity.length > 0
+            icon.name: "system-suspend"
+            text: i18n("Standby when this computer sleeps")
+            description: i18n("Puts the TV to standby as this computer goes to sleep")
+            checked: Config.tvStandby
+            onToggled: Config.tvStandby = checked
+        }
+        BigscreenUI.ButtonDelegate {
+            Layout.fillWidth: true
+            enabled: Config.tvEntity.length > 0
+            icon.name: "media-playback-start"
+            text: i18n("Turn on the TV now")
+            description: Remote.backgroundRunning ? i18n("Turns it on and switches the input, the way waking this computer does") : i18n("Starting the part that turns it on…")
+            onClicked: Remote.backgroundRunning ? Remote.turnOnTvNow() : Remote.startBackground()
+        }
+
         BigscreenUI.ButtonDelegate {
             Layout.fillWidth: true
             icon.name: "dialog-ok-apply"

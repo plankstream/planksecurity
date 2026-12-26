@@ -6,8 +6,9 @@
 #include <QObject>
 #include <QQmlEngine>
 
-// The background part's D-Bus name, io.github.plankstream.PlankSecurity, with Show() at /Doorbell:
-// the settings screen's "Show it now" calls it, and so can anything else, such as a shortcut.
+// The background part's D-Bus name, io.github.plankstream.PlankSecurity, with Show() and TurnOnTv() at
+// /Doorbell: the settings screen's "Show it now" and "Turn on the TV now" call them, and so can anything
+// else, such as a shortcut.
 class Remote : public QObject
 {
     Q_OBJECT
@@ -27,14 +28,18 @@ public:
     Q_INVOKABLE bool listen();
     // Asks the background part to show the camera now; callback-free, as it shows there
     Q_INVOKABLE void showNow();
+    // Asks the background part to turn the TV on now
+    Q_INVOKABLE void turnOnTvNow();
     // Starts the background part if it isn't running
     Q_INVOKABLE void startBackground();
 
 public Q_SLOTS:
     Q_SCRIPTABLE void Show();
+    Q_SCRIPTABLE void TurnOnTv();
 
 Q_SIGNALS:
     void showRequested();
+    void turnOnTvRequested();
     void backgroundRunningChanged();
 
 private:
