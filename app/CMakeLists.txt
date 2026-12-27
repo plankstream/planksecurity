@@ -36,6 +36,7 @@ ecm_target_qml_sources(planksecurity SOURCES
     qml/SignInPage.qml
     qml/TvPower.qml
     qml/HomeAssistantRemote.qml
+    qml/Messages.qml
 )
 
 qt_add_resources(planksecurity "icon"

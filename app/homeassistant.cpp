@@ -570,6 +570,19 @@ void HomeAssistant::createButton(const QString &name, const QString &icon, const
     });
 }
 
+void HomeAssistant::createText(const QString &name, const QString &icon, const QJSValue &callback)
+{
+    if (!m_connected) {
+        call(callback, {m_problem.isEmpty() ? i18n("Not connected to Home Assistant.") : m_problem, QString()});
+        return;
+    }
+    sendMessage({{u"type"_s, u"input_text/create"_s}, {u"name"_s, name}, {u"icon"_s, icon}, {u"max"_s, 255}},
+                [callback](const QString &error, const QJsonObject &result) {
+                    const QString id = result.value("id"_L1).toString();
+                    call(callback, {error, id.isEmpty() ? QString() : u"input_text."_s + id});
+                });
+}
+
 void HomeAssistant::openSocket()
 {
     if (m_watched.isEmpty() || !signedIn() || m_socket.state() != QAbstractSocket::UnconnectedState) {
@@ -701,7 +714,10 @@ void HomeAssistant::onSocketMessage(const QString &text)
         // "a": entities as they are, when watching starts; "c": changes, with the new state under "+"
         const QJsonObject added = event.value("a"_L1).toObject();
         for (auto it = added.begin(); it != added.end(); ++it) {
-            m_states.insert(it.key(), it.value().toObject().value("s"_L1).toString());
+            const QJsonObject entity = it.value().toObject();
+            const QString state = entity.value("s"_L1).toString();
+            m_states.insert(it.key(), state);
+            Q_EMIT entityLoaded(it.key(), state, entity.value("lc"_L1).toDouble());
         }
         const QJsonObject changes = event.value("c"_L1).toObject();
         for (auto it = changes.begin(); it != changes.end(); ++it) {

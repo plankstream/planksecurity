@@ -76,12 +76,16 @@ public:
     // Makes a Button helper in Home Assistant (needs an administrator's account and the live connection);
     // the callback gets an error, or "" and the new helper's entity id
     Q_INVOKABLE void createButton(const QString &name, const QString &icon, const QJSValue &callback);
+    // Makes a Text helper the same way, holding up to 255 characters; the callback gets the error and its entity id
+    Q_INVOKABLE void createText(const QString &name, const QString &icon, const QJSValue &callback);
 
 Q_SIGNALS:
     void accountChanged();
     void connectedChanged();
     // An entity changed state while watched
     void entityChanged(const QString &entityId, const QString &state, const QString &previous);
+    // A watched entity as it is when watching starts, with when its state last changed (seconds since 1970)
+    void entityLoaded(const QString &entityId, const QString &state, double lastChanged);
 
 private:
     using Reply = std::function<void(const QString &error, const QJsonObject &result)>;

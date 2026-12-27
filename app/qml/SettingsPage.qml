@@ -20,6 +20,8 @@ BigscreenUI.ScrollablePage {
     property var cameras: []
     property var players: []
     property var buttons: []
+    property var texts: []
+    property bool textsLoaded: false
 
     // The remote's buttons in Home Assistant: making the missing ones
     readonly property var remoteKeys: [
@@ -67,9 +69,51 @@ BigscreenUI.ScrollablePage {
         });
     }
 
+    // The Text helper for messages: making it when it's missing
+    readonly property bool messageHelperMissing: !texts.some(item => item.id === Config.messageEntity)
+    property bool makingText: false
+    property string messageProblem: ""
+    property string messageSent: ""
+
+    function makeMessageHelper(): void {
+        messageProblem = "";
+        makingText = true;
+        if (HomeAssistant.connected) {
+            createMessageHelper();
+        } else {
+            HomeAssistant.watch([Config.messageEntity]);
+        }
+    }
+
+    function createMessageHelper(): void {
+        // Home Assistant makes the entity id from the name
+        const name = Config.messageHelper === "tv_message" ? "TV message" : Config.messageHelper.replace(/_/g, " ");
+        HomeAssistant.createText(name, "mdi:message-text", (error, entityId) => {
+            root.makingText = false;
+            if (error.length > 0) {
+                root.messageProblem = error;
+                return;
+            }
+            root.texts = root.texts.concat([{ id: entityId, name: name }]);
+        });
+    }
+
+    function sendTestMessage(): void {
+        messageSent = "";
+        HomeAssistant.callService("input_text", "set_value",
+            { entity_id: Config.messageEntity, value: i18n("This is how a message from Home Assistant looks.") },
+            error => root.messageSent = error.length > 0 ? i18n("Couldn't send it: %1", error) : i18n("Sent. It shows in a moment."));
+    }
+
     Connections {
         target: HomeAssistant
         function onConnectedChanged(): void {
+            if (root.makingText && HomeAssistant.connected) {
+                root.createMessageHelper();
+            } else if (root.makingText && HomeAssistant.problem.length > 0) {
+                root.messageProblem = HomeAssistant.problem;
+                root.makingText = false;
+            }
             if (root.makingButtons && HomeAssistant.connected) {
                 root.createNextButton();
             } else if (root.makingButtons && HomeAssistant.problem.length > 0) {
@@ -92,6 +136,8 @@ BigscreenUI.ScrollablePage {
             cameras = [];
             players = [];
             buttons = [];
+            texts = [];
+            textsLoaded = false;
             return;
         }
         HomeAssistant.entities(["binary_sensor", "event"], (error, found) => {
@@ -106,6 +152,10 @@ BigscreenUI.ScrollablePage {
             // Helpers made for this first, then devices' buttons
             root.buttons = error.length > 0 ? [] : found.filter(item => item.id.startsWith("input_button."))
                 .concat(found.filter(item => !item.id.startsWith("input_button.")));
+        });
+        HomeAssistant.entities(["input_text"], (error, found) => {
+            root.texts = error.length > 0 ? [] : found;
+            root.textsLoaded = error.length === 0;
         });
         HomeAssistant.entities(["media_player"], (error, found) => {
             root.loadError = error;
@@ -392,6 +442,51 @@ BigscreenUI.ScrollablePage {
                 : root.remoteProblem.length > 0 ? i18n("Couldn't make them: %1. It needs an administrator's account in Home Assistant; otherwise make them under Settings, Devices & services, Helpers.", root.remoteProblem)
                 : i18np("Adds the missing button", "Adds the %1 missing buttons", root.missingRemoteKeys.length)
             onClicked: root.makeRemoteButtons()
+        }
+
+        BigscreenUI.Label {
+            Layout.fillWidth: true
+            Layout.topMargin: Kirigami.Units.largeSpacing * 2
+            text: i18n("Messages from Home Assistant")
+            type: BigscreenUI.Label.Section
+        }
+        BigscreenUI.Label {
+            Layout.fillWidth: true
+            Layout.bottomMargin: Kirigami.Units.largeSpacing
+            text: i18n("Home Assistant can show a message on the TV, such as \"The washer is done\": an automation or script sets the Text helper %1 to it, or you type it on a dashboard. It shows in a corner for a few seconds without taking the remote.", Config.messageEntity)
+            color: Kirigami.Theme.disabledTextColor
+            wrapMode: Text.Wrap
+        }
+        BigscreenUI.SwitchDelegate {
+            Layout.fillWidth: true
+            enabled: HomeAssistant.signedIn
+            icon.name: "mail-message"
+            text: i18n("Messages from Home Assistant")
+            description: Config.messages && root.messageHelperMissing && root.textsLoaded
+                ? i18n("Home Assistant doesn't have the helper %1 yet", Config.messageEntity)
+                : i18n("Shows what's put in the helper on the TV")
+            checked: Config.messages
+            onToggled: Config.messages = checked
+        }
+        BigscreenUI.ButtonDelegate {
+            Layout.fillWidth: true
+            visible: root.messageHelperMissing && root.textsLoaded
+            enabled: HomeAssistant.signedIn && !root.makingText
+            icon.name: "list-add"
+            text: i18n("Make the helper in Home Assistant")
+            description: root.makingText ? i18n("Making it…")
+                : root.messageProblem.length > 0 ? i18n("Couldn't make it: %1. It needs an administrator's account in Home Assistant; otherwise make a Text helper named \"TV message\" under Settings, Devices & services, Helpers.", root.messageProblem)
+                : i18n("Adds a Text helper named %1", Config.messageEntity)
+            onClicked: root.makeMessageHelper()
+        }
+        BigscreenUI.ButtonDelegate {
+            Layout.fillWidth: true
+            visible: Config.messages && !root.messageHelperMissing
+            enabled: HomeAssistant.signedIn && Remote.backgroundRunning
+            icon.name: "mail-send"
+            text: i18n("Send a test message")
+            description: root.messageSent.length > 0 ? root.messageSent : i18n("Sets the helper through Home Assistant, the way an automation would")
+            onClicked: root.sendTestMessage()
         }
 
         BigscreenUI.Label {

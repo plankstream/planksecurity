@@ -51,6 +51,11 @@ class Config : public QObject
     // Buttons in Home Assistant, input_button.<prefix>_up and so on, press this computer's keys like a remote
     Q_PROPERTY(bool homeAssistantRemote READ homeAssistantRemote WRITE setHomeAssistantRemote NOTIFY changed)
     Q_PROPERTY(QString remotePrefix READ remotePrefix WRITE setRemotePrefix NOTIFY changed)
+    // A Text helper in Home Assistant, input_text.<name>: what's put in it shows on the TV as a message
+    Q_PROPERTY(bool messages READ messages WRITE setMessages NOTIFY changed)
+    Q_PROPERTY(QString messageHelper READ messageHelper WRITE setMessageHelper NOTIFY changed)
+    // input_text.<messageHelper>
+    Q_PROPERTY(QString messageEntity READ messageEntity NOTIFY changed)
     // Whether this is Plasma Bigscreen
     Q_PROPERTY(bool bigscreenSession READ bigscreenSession CONSTANT)
 
@@ -93,6 +98,11 @@ public:
     void setHomeAssistantRemote(bool value);
     QString remotePrefix() const;
     void setRemotePrefix(const QString &value);
+    bool messages() const;
+    void setMessages(bool value);
+    QString messageHelper() const;
+    void setMessageHelper(const QString &value);
+    QString messageEntity() const;
     bool bigscreenSession() const;
 
 Q_SIGNALS:

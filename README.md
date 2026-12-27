@@ -50,6 +50,28 @@ Buttons on a Home Assistant dashboard can move around Plasma Bigscreen like the 
 
 Each press presses that key on the computer, through KWin, in a fraction of a second. It works in Plasma's Wayland session. For more than one TV computer, give each its own buttons: set `ButtonPrefix` under `[Remote]` in `~/.config/planksecurityrc`, such as `bedroom_tv`, and name the buttons "bedroom tv Up" and so on.
 
+### Messages from Home Assistant
+
+Home Assistant can show a message on the TV, such as "The washer is done" or "The garage door is open". It shows in a corner for a few seconds, above or below the doorbell camera's corner, over whatever is playing, and the remote keeps working the show behind it.
+
+1. In PlankSecurity's settings, turn on **Messages from Home Assistant**.
+2. Press **Make the helper in Home Assistant**. It adds a Text helper, `input_text.tv_message`, that holds up to 255 characters. This needs an administrator's account in Home Assistant; with another account, make it yourself under Settings → Devices & services → Helpers → Create helper → **Text**, named "TV message", with a maximum length of 255.
+3. Set the helper from an automation or script:
+
+   ```yaml
+   action: input_text.set_value
+   target:
+     entity_id: input_text.tv_message
+   data:
+     value: The washer is done
+   ```
+
+   Or put the helper on a dashboard and type a message there.
+
+The helper is emptied once the message shows, so the same message can be sent again. A message sent while the computer was off or asleep is dropped, unless it's less than two minutes old when PlankSecurity connects. Messages don't wake a screen that went dark. For more than one TV computer, give each its own helper: set `Helper` under `[Messages]` in `~/.config/planksecurityrc`, such as `bedroom_tv_message`.
+
+Plasma Bigscreen has no notification display of its own yet, so this is also the only way for Home Assistant to put text on its screen.
+
 ## Settings
 
 | Setting | |
@@ -66,6 +88,7 @@ Each press presses that key on the computer, through KWin, in a fraction of a se
 | Standby when this computer sleeps | Puts the TV to standby as the computer goes to sleep; off by default |
 | Wake from Home Assistant | A Home Assistant button that turns this computer's screen on, and the TV too, when pressed |
 | Remote from Home Assistant | Home Assistant buttons that press this computer's keys, like a remote; off by default |
+| Messages from Home Assistant | Shows what's put in a Home Assistant Text helper on the TV; off by default |
 
 ## Installing on openSUSE
 

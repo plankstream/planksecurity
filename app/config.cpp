@@ -258,6 +258,34 @@ void Config::setRemotePrefix(const QString &value)
     setValue(u"Remote/ButtonPrefix"_s, value);
 }
 
+bool Config::messages() const
+{
+    return value(u"Messages/FromHomeAssistant"_s, false).toBool();
+}
+
+void Config::setMessages(bool value)
+{
+    setValue(u"Messages/FromHomeAssistant"_s, value);
+}
+
+QString Config::messageHelper() const
+{
+    // As in an entity id; the default matches the helper's default name, "TV message"
+    static const QRegularExpression safe(u"^[a-z0-9_]+$"_s);
+    const QString name = value(u"Messages/Helper"_s, QString()).toString();
+    return safe.match(name).hasMatch() ? name : u"tv_message"_s;
+}
+
+void Config::setMessageHelper(const QString &value)
+{
+    setValue(u"Messages/Helper"_s, value);
+}
+
+QString Config::messageEntity() const
+{
+    return u"input_text."_s + messageHelper();
+}
+
 bool Config::bigscreenSession() const
 {
     return qEnvironmentVariable("PLASMA_PLATFORM").contains(u"mediacenter"_s);

@@ -93,6 +93,7 @@ Window {
             watched.push(Config.wakeButton);
         }
         watched.push(...homeAssistantRemote.entityIds);
+        watched.push(...messages.entityIds);
         HomeAssistant.watch(watched);
     }
     onActiveChanged: updateWatch()
@@ -106,6 +107,12 @@ Window {
 
     HomeAssistantRemote {
         id: homeAssistantRemote
+        allowed: root.sessionAllowed
+        onEntityIdsChanged: root.updateWatch()
+    }
+
+    Messages {
+        id: messages
         allowed: root.sessionAllowed
         onEntityIdsChanged: root.updateWatch()
     }

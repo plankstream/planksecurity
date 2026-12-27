@@ -20,13 +20,20 @@ Overlay::Overlay(QObject *parent)
 
 void Overlay::place(QQuickWindow *window, int corner, int sizePercent, qreal aspect)
 {
+    QScreen *screen = QGuiApplication::primaryScreen();
+    const QRect area = screen ? screen->geometry() : QRect(0, 0, 1920, 1080);
+    const int height = area.height() * qBound(10, sizePercent, 80) / 100;
+    const int width = qMin(area.width() / 2, int(height * (aspect > 0.2 ? aspect : 16.0 / 9.0)));
+    placeSized(window, corner, width, height);
+}
+
+void Overlay::placeSized(QQuickWindow *window, int corner, int width, int height)
+{
     if (!window) {
         return;
     }
     QScreen *screen = QGuiApplication::primaryScreen();
     const QRect area = screen ? screen->geometry() : QRect(0, 0, 1920, 1080);
-    const int height = area.height() * qBound(10, sizePercent, 80) / 100;
-    const int width = qMin(area.width() / 2, int(height * (aspect > 0.2 ? aspect : 16.0 / 9.0)));
     const int margin = area.height() * 3 / 100;
     const bool right = corner == 1 || corner == 3;
     const bool bottom = corner >= 2;
