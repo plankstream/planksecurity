@@ -100,6 +100,18 @@ sudo zypper in planksecurity
 
 On Slowroll, use `openSUSE_Slowroll` in the address instead. Open **PlankSecurity** from the launcher once to sign in and choose the doorbell and camera; from then on it starts by itself.
 
+### On Kalpa
+
+Kalpa's system is read-only, so packages go in with `transactional-update` and take effect after a restart. Plasma Bigscreen isn't there at first, so it goes in too:
+
+```
+sudo zypper ar -f https://download.opensuse.org/repositories/home:nhaas1234:PlankStream/openSUSE_Tumbleweed/ plank-stream
+sudo transactional-update --continue pkg install plasma6-bigscreen planksecurity
+sudo reboot
+```
+
+`--continue` builds on the newest snapshot, so an update Kalpa has installed but not yet started isn't lost. Open **PlankSecurity** from the launcher once to sign in and choose the doorbell and camera; from then on it starts by itself.
+
 ## Building
 
 Needs Qt 6 (with Multimedia and WebSockets), KDE Frameworks 6 (CoreAddons, I18n, Kirigami), [LayerShellQt](https://invent.kde.org/plasma/layer-shell-qt), [bigscreen-ui](https://invent.kde.org/libraries/bigscreen-ui) and the Wayland client library with `wayland-scanner`. KWin's fake input protocol, `app/protocols/fake-input.xml`, comes from [plasma-wayland-protocols](https://invent.kde.org/libraries/plasma-wayland-protocols) (LGPL-2.1-or-later).
