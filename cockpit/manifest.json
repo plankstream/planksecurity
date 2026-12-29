@@ -1,0 +1,19 @@
+{
+    "version": 0,
+    "name": "planksecurity",
+    "requires": {
+        "cockpit": "300"
+    },
+    "tools": {
+        "index": {
+            "label": "PlankSecurity",
+            "order": 73,
+            "docs": [],
+            "keywords": [
+                {
+                    "matches": ["doorbell", "camera", "home assistant", "frigate", "plasma bigscreen", "bigscreen", "tv"]
+                }
+            ]
+        }
+    }
+}

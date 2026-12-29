@@ -36,6 +36,10 @@ configure_file(data/io.github.plankstream.PlankSecurity.desktop.in ${CMAKE_CURRE
 install(PROGRAMS ${CMAKE_CURRENT_BINARY_DIR}/io.github.plankstream.PlankSecurity.desktop DESTINATION ${KDE_INSTALL_APPDIR})
 install(FILES data/io.github.plankstream.PlankSecurity.autostart.desktop DESTINATION ${KDE_INSTALL_AUTOSTARTDIR} RENAME io.github.plankstream.PlankSecurity.desktop)
 
+# The Cockpit page, packaged on its own as cockpit-planksecurity
+install(FILES cockpit/manifest.json cockpit/index.html cockpit/app.js cockpit/app.css
+        DESTINATION ${KDE_INSTALL_DATADIR}/cockpit/planksecurity)
+
 if(EXISTS ${CMAKE_SOURCE_DIR}/po)
     ki18n_install(po)
 endif()

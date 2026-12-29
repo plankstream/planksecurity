@@ -90,6 +90,14 @@ Plasma Bigscreen has no notification display of its own yet, so this is also the
 | Remote from Home Assistant | Home Assistant buttons that press this computer's keys, like a remote; off by default |
 | Messages from Home Assistant | Shows what's put in a Home Assistant Text helper on the TV; off by default |
 
+### From Cockpit
+
+The `cockpit-planksecurity` package adds **Tools › PlankSecurity** to [Cockpit](https://cockpit-project.org/), with the same settings, so typing Home Assistant's address and choosing the doorbell, camera and TV can be done from a browser on a phone or another computer instead of with the remote. It signs in with a long-lived access token (in Home Assistant: your profile › Security › Long-lived access tokens › Create token); signing in with a user name and password is on the TV. The page never shows a saved token, and asks Home Assistant through Cockpit from the TV computer itself. Changes apply on the TV at once.
+
+```
+sudo zypper in cockpit-planksecurity
+```
+
 ## Installing on openSUSE
 
 ```
