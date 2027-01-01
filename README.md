@@ -103,7 +103,7 @@ sudo zypper in cockpit-planksecurity
 ```
 sudo zypper ar -f https://download.opensuse.org/repositories/home:nhaas1234:PlankStream/openSUSE_Tumbleweed/ plank-stream
 sudo zypper ref
-sudo zypper in planksecurity
+sudo zypper in plasma6-bigscreen planksecurity
 ```
 
 On Slowroll, use `openSUSE_Slowroll` in the address instead. Open **PlankSecurity** from the launcher once to sign in and choose the doorbell and camera; from then on it starts by itself.
